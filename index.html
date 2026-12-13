@@ -9,185 +9,257 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Colors were sampled from the background footage: near black, a mid grey and a cool light grey. */
-:root{--bg:#f1f2f3;--bg2:#e6e8ea;--card:#ffffff;--line:#cfd3d6;--ink:#14171a;--dim:#464c52;--faint:#7c838a;--accent:#2d3a44;--gold:#2d3a44;--on:#ffffff;--r:10px}
-[data-theme="dark"]{--bg:#0a0b0c;--bg2:#0f1113;--card:#141618;--line:#2a2e32;--ink:#e8eaec;--dim:#b3b9be;--faint:#73797e;--accent:#cdd4d9;--gold:#cdd4d9;--on:#0a0b0c}
+:root{--bg:#f1f2f3;--bg2:#e6e8ea;--card:#ffffff;--line:#cfd3d6;--ink:#14171a;--dim:#464c52;--mute:#5c636a;--accent:#2d3a44;--shade:linear-gradient(90deg,rgba(241,242,243,.86),rgba(241,242,243,.55))}
+[data-theme="dark"]{--bg:#0a0b0c;--bg2:#0f1113;--card:#141618;--line:#2a2e32;--ink:#e8eaec;--dim:#b3b9be;--mute:#9aa1a6;--accent:#cdd4d9;--shade:linear-gradient(90deg,rgba(10,11,12,.82),rgba(10,11,12,.38))}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font:16px/1.65 'Public Sans',Arial,sans-serif}
 a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--mute)}
 a:hover{text-decoration-color:var(--ink)}
-#bgv{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.5}
-[data-theme="light"] #bgv{filter:invert(1);opacity:.1}
-.shade{position:fixed;inset:0;z-index:-1;background:var(--shade)}
-.wrap{max-width:900px;margin:0 auto;padding:0 1.5rem}
-header{padding:1.2rem 0}
-header .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
-nav{display:flex;gap:1.3rem;font-size:.92rem;flex-wrap:wrap}
-nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--ink)}
-.tb{background:none;border:0;color:var(--mute);font:inherit;font-size:.92rem;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#bgv{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.55;display:none}
+[data-theme="light"] #bgv{filter:invert(1);opacity:.12}
+.shade{position:fixed;inset:0;z-index:-1;background:var(--shade);display:none}
+body.ishome #bgv,body.ishome .shade{display:block}
+
+/* left menu */
+.side{position:fixed;top:0;left:0;bottom:0;width:230px;padding:2rem 1.6rem;display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid var(--line);background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(8px);z-index:5}
+.brand{font-weight:700;font-size:1.05rem;letter-spacing:-.01em;margin-bottom:2rem;display:block;text-decoration:none}
+.brand small{display:block;font-family:'IBM Plex Mono',monospace;font-weight:400;font-size:.72rem;color:var(--mute);margin-top:.2rem}
+.side nav{display:flex;flex-direction:column;gap:.2rem}
+.side nav a{text-decoration:none;color:var(--mute);padding:.45rem .7rem;margin-left:-.7rem;border-left:2px solid transparent;font-size:.95rem}
+.side nav a:hover{color:var(--ink)}
+.side nav a.on{color:var(--ink);border-left-color:var(--ink);font-weight:600}
+.tb{background:none;border:0;color:var(--mute);font:inherit;font-size:.88rem;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-align:left}
 .tb:hover{color:var(--ink)}
-.hero{padding:9vh 0 7vh}
-.hero .wrap{display:flex;gap:2.5rem;align-items:flex-start;justify-content:space-between}
-.hero img{width:150px;height:150px;object-fit:cover;border-radius:4px;flex-shrink:0}
-h1{font-size:clamp(2.2rem,5.5vw,3.4rem);line-height:1.08;font-weight:700;letter-spacing:-.02em}
+
+main{margin-left:230px;min-height:100vh}
+.panel{display:none;padding:4rem 3rem 3rem;max-width:860px}
+.panel.on{display:block}
+h1{font-size:clamp(2.2rem,5vw,3.3rem);line-height:1.08;font-weight:700;letter-spacing:-.02em}
+h2{font-size:1.6rem;font-weight:700;letter-spacing:-.01em;margin-bottom:1.4rem}
 .role{margin:.5rem 0 1.4rem;font-size:1.15rem;color:var(--mute)}
-.hero p{max-width:560px;margin-bottom:.8rem}
-.hero .role{max-width:none}
+.panel.home{max-width:none;min-height:100vh;align-items:center}.panel.home.on{display:flex}
+.panel.home .in{display:flex;gap:2.5rem;align-items:flex-start;justify-content:space-between;width:100%;max-width:820px}
+.panel.home p{max-width:540px;margin-bottom:.8rem}
+.panel.home img{width:150px;height:150px;object-fit:cover;border-radius:4px;flex-shrink:0}
 .links{margin-top:1.3rem;display:flex;gap:1.4rem;flex-wrap:wrap;font-weight:500}
-section{padding:3rem 0;border-top:1px solid var(--line)}
-.row{display:grid;grid-template-columns:170px 1fr;gap:1.5rem}
-h2{font-family:'IBM Plex Mono',monospace;font-size:.8rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding-top:.35rem}
-dl{display:grid;grid-template-columns:110px 1fr;gap:.55rem 1rem}
+dl{display:grid;grid-template-columns:110px 1fr;gap:.7rem 1.2rem}
 dt{color:var(--mute)}
-.job{margin-bottom:1.8rem}
-.job h3{font-size:1.02rem;font-weight:600}
-.job .m{color:var(--mute);font-size:.9rem;margin-bottom:.5rem}
-.job ul{margin-left:1.1rem}.job li{margin-bottom:.3rem}
+.job{border-top:1px solid var(--line)}
+.job:last-of-type{border-bottom:1px solid var(--line)}
+.job summary{list-style:none;cursor:pointer;padding:1.1rem 2rem 1.1rem 0;position:relative;text-decoration:none}
+.job summary::-webkit-details-marker{display:none}
+.job summary::after{content:"+";position:absolute;right:.3rem;top:1rem;font-family:'IBM Plex Mono',monospace;font-size:1.3rem;color:var(--mute)}
+.job[open] summary::after{content:"\2212"}
+.jt{display:block;font-weight:600}
+.m{display:block;color:var(--mute);font-size:.9rem}
+.job ul{margin:0 0 1.2rem 1.1rem}.job li{margin-bottom:.4rem}
 .pl{list-style:none}
 .pl li{padding:1rem 0;border-bottom:1px solid var(--line)}
 .pl li:first-child{padding-top:0}
 .pl .t{font-weight:600}
 .pl .r{font-family:'IBM Plex Mono',monospace;font-size:.82rem;color:var(--mute);display:block;margin:.1rem 0 .3rem}
 .pl p{max-width:620px}
-details{margin-top:1.2rem}
-summary{cursor:pointer;font-weight:500;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--mute)}
-details[open] summary{margin-bottom:1rem}
-.plain p{margin-bottom:.6rem}.plain b{font-weight:600}
-.big{font-size:1.4rem;font-weight:600;letter-spacing:-.01em}
-footer{padding:2rem 0 3rem;border-top:1px solid var(--line);color:var(--mute);font-size:.88rem}
-@media(max-width:700px){.row{grid-template-columns:1fr;gap:.6rem}.hero .wrap{flex-direction:column-reverse}dl{grid-template-columns:90px 1fr}}
+details.more{margin-top:1.2rem}
+details.more>summary{cursor:pointer;font-weight:500;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--mute)}
+details.more[open]>summary{margin-bottom:1rem}
+.plain p{margin-bottom:.7rem}.plain b{font-weight:600}
+.cert{margin-top:1.4rem}
+.cert p{margin-bottom:.2rem;color:var(--dim)}
+form{display:grid;gap:.9rem;max-width:560px}
+label{font-size:.85rem;color:var(--mute);display:grid;gap:.3rem}
+input,textarea{font:inherit;color:var(--ink);background:color-mix(in srgb,var(--card) 80%,transparent);border:1px solid var(--line);border-radius:4px;padding:.65rem .8rem;width:100%}
+input:focus,textarea:focus{outline:2px solid var(--mute);outline-offset:1px}
+textarea{min-height:150px;resize:vertical}
+input[type=file]{padding:.5rem}
+button.send{justify-self:start;font:inherit;font-weight:600;background:var(--ink);color:var(--bg);border:0;border-radius:4px;padding:.7rem 1.6rem;cursor:pointer}
+button.send:hover{opacity:.85}
+.note{font-size:.82rem;color:var(--mute)}
+.sent{display:none;border:1px solid var(--line);padding:.9rem 1rem;border-radius:4px;margin-bottom:1.2rem;max-width:560px}
+footer{padding:1.5rem 3rem 3rem;color:var(--mute);font-size:.85rem}
+@media(max-width:800px){
+  .side{position:static;width:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;padding:1rem 1.2rem;border-right:0;border-bottom:1px solid var(--line)}
+  .brand{margin:0}.brand small{display:none}
+  .side nav{flex-direction:row;flex-wrap:wrap;gap:.2rem .9rem;width:100%;order:3}
+  .side nav a{margin:0;padding:.2rem 0;border-left:0;border-bottom:2px solid transparent}
+  .side nav a.on{border-bottom-color:var(--ink)}
+  main{margin-left:0}.panel{padding:2rem 1.2rem}.panel.home{min-height:auto}
+  .panel.panel.home .in{flex-direction:column-reverse}dl{grid-template-columns:90px 1fr}footer{padding:1rem 1.2rem 2rem}
+}
 </style>
 </head>
-<body>
-<video id="bgv" poster="hero-poster.jpg" autoplay muted loop playsinline preload="metadata"><source src="hero.webm" type="video/webm"><source src="hero.mp4" type="video/mp4"></video>
+<body class="ishome">
+<video id="bgv" poster="hero-poster.jpg" muted loop playsinline preload="metadata"><source src="hero.webm" type="video/webm"><source src="hero.mp4" type="video/mp4"></video>
 <div class="shade"></div>
 
-<header><div class="wrap">
-  <nav>
-    <a href="#top">Home</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
-  </nav>
+<aside class="side">
+  <div>
+    <a class="brand" href="#home">Akash Singh<small>Data Analyst</small></a>
+    <nav id="menu">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
   <button class="tb" id="tb">Light mode</button>
-</div></header>
+</aside>
 
-<div class="hero" id="top"><div class="wrap">
+<main>
+<section class="panel home on" id="home"><div class="in">
   <div>
     <h1>Akash Singh</h1>
     <p class="role">Data Analyst | BI Analyst | SQL Developer</p>
     <p>Four years of SQL, reporting and data migration work for state government, banks, healthcare clients and retail. I like projects where the numbers end up changing a decision.</p>
     <p>I work at Benda Infotech in Chicago and I am looking for my next role. Hybrid is fine, and I can relocate.</p>
     <div class="links">
-      <a href="mailto:singh0811akash@gmail.com">Email</a>
+      <a href="#contact">Contact me</a>
       <a href="https://www.linkedin.com/in/akash-bhupesh-singh/" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://github.com/aksingh-ops" target="_blank" rel="noopener">GitHub</a>
       <a href="#projects">Projects</a>
     </div>
   </div>
   <img src="https://avatars.githubusercontent.com/aksingh-ops" alt="Akash Singh">
-</div></div>
+</div></section>
 
-<section id="about"><div class="wrap row">
+<section class="panel" id="about">
   <h2>The short version</h2>
   <dl>
     <dt>Roles</dt><dd>Data Analyst, BI Analyst, SQL Developer, Business Analyst</dd>
     <dt>Tools</dt><dd>SQL (BigQuery, SQL Server), Power BI, Tableau, Python, SSIS, SSRS, Excel</dd>
-    <dt>Sectors</dt><dd>State government, banking, healthcare, retail, aviation</dd>
+    <dt>Sectors</dt><dd>State government, banking, healthcare, retail</dd>
     <dt>Best result</dt><dd>Moved 16 state agency departments to BigQuery and cut data errors by 35%</dd>
-    <dt>Education</dt><dd>M.S. Business Analytics, Iowa State University (2025)</dd>
+    <dt>Education</dt><dd>Master's in Business Analytics, Iowa State University. Bachelor's in Engineering, University of Mumbai.</dd>
     <dt>Location</dt><dd>United States. Hybrid or relocation.</dd>
   </dl>
-</div></section>
+</section>
 
-<section id="experience"><div class="wrap row">
+<section class="panel" id="experience">
   <h2>Experience</h2>
-  <div>
-    <div class="job">
-      <h3>Data Analyst, Benda Infotech</h3>
-      <div class="m">Chicago, IL. Feb 2026 to now</div>
-      <ul>
-        <li>Build SQL Server and Tableau reports for banking clients. Data access improved 15% and processing time dropped 20%.</li>
-        <li>Handle testing, data modeling and deployments for client reporting work.</li>
-      </ul>
-    </div>
-    <div class="job">
-      <h3>Data Analyst, Iowa Department of Management</h3>
-      <div class="m">Des Moines, IA. May 2024 to Dec 2025</div>
-      <ul>
-        <li>Moved 16 state agency departments from a legacy database to GCP BigQuery. Data errors fell 35%.</li>
-        <li>Built SSIS and SSRS pipelines that cut reporting turnaround by 25% and removed four manual tasks.</li>
-        <li>Wrote query templates and documentation that cut analyst onboarding time by 25%.</li>
-      </ul>
-    </div>
-    <div class="job">
-      <h3>Business Intelligence Analyst, Bhushan Building Material Supplier</h3>
-      <div class="m">Mumbai, India. 2021 to 2023</div>
-      <ul>
-        <li>Ran four executive dashboards over 50,000+ monthly sales transactions and cut monthly reporting time by 20%.</li>
-      </ul>
-    </div>
-  </div>
-</div></section>
-
-<section id="projects"><div class="wrap row">
-  <h2>Projects</h2>
-  <div>
-    <p style="margin-bottom:1.4rem;max-width:560px">Six to start with, picked for the industries I am applying to. Every one links to the code on GitHub.</p>
-    <ul class="pl">
-      <li><a class="t" href="https://github.com/aksingh-ops/AA-Crew-Absence-Prediction-Reserve-Optimization" target="_blank" rel="noopener">AA Crew Absence Prediction</a><span class="r">AUC 0.87 / $1.3M yearly savings / 820K records</span><p>Predicts crew sick calls from real flight data so an airline can size its reserve crews.</p></li>
-      <li><a class="t" href="https://github.com/aksingh-ops/medicare-partd-adherence-gap" target="_blank" rel="noopener">Medicare Part D Adherence Gap</a><span class="r">$562.4M revenue at risk / 46 of 51 states</span><p>Finds where patients stop taking their medication and which prescribers to contact first.</p></li>
-      <li><a class="t" href="https://github.com/aksingh-ops/best-buy-marketplace-dq-audit" target="_blank" rel="noopener">Best Buy Marketplace Data Quality Audit</a><span class="r">1,040 products / 7 checks</span><p>An Excel audit that flags bad product listings and scores each seller.</p></li>
-      <li><a class="t" href="https://github.com/aksingh-ops/gbm-settlement-intelligence" target="_blank" rel="noopener">GBM Settlement Intelligence</a><span class="r">AUC 0.750 / 10,456 records</span><p>Forecasts failed trade settlements and flags trades likely to break close out rules.</p></li>
-      <li><a class="t" href="https://github.com/aksingh-ops/healthcare-claims-cohort-evaluation" target="_blank" rel="noopener">Healthcare Claims Cohort Evaluation</a><span class="r">OR 0.446 / $14.4M projected savings</span><p>Shows that a care management program lowered 30 day readmissions, using SQL and logistic regression.</p></li>
-      <li><a class="t" href="https://github.com/aksingh-ops/food-delivery-promo-ab-test" target="_blank" rel="noopener">Food Delivery Promo A/B Test</a><span class="r">$9.05M yearly risk flagged / 50,000 users</span><p>A 20% promo did not lift reorders and lost $7.42 per user. My call was No Go.</p></li>
+  <details class="job">
+    <summary><span class="jt">Data Analyst, Benda Infotech</span><span class="m">Chicago, IL. Feb 2026 to now</span></summary>
+    <ul>
+      <li>Build SQL Server and Tableau reports for banking clients. Data access improved 15% and processing time dropped 20%.</li>
+      <li>Worked on a JD Edwards order to cash integration for a distribution client: mapped EDI order data, reconciled it with SQL and supported user testing.</li>
+      <li>Handle testing, data modeling and deployments for client reporting work.</li>
     </ul>
-    <details>
-      <summary>12 more projects</summary>
-      <ul class="pl">
-        <li><a class="t" href="https://github.com/aksingh-ops/us-layoff-tracker" target="_blank" rel="noopener">US Layoff Tracker</a><span class="r">1.77M average monthly layoffs in 2025 / 29 states</span><p>Combines WARN notices, BLS JOLTS and Labor Department claims to track layoffs since 2023.</p></li>
-        <li><a class="t" href="https://github.com/aksingh-ops/pay-equity-anomaly-detection" target="_blank" rel="noopener">Pay Equity Anomaly Detection</a><span class="r">R² 0.9325 / 2.52% pay gap</span><p>Regression that finds pay gaps and unusual pay groups, with Alteryx for preparation.</p></li>
-        <li><a class="t" href="https://github.com/aksingh-ops/employee-attrition-risk-scoring" target="_blank" rel="noopener">Employee Attrition Risk Scoring</a><span class="r">AUC 0.748 / 1,470 employees</span><p>Scores who is likely to leave and shows the main reasons for each person.</p></li>
-        <li><a class="t" href="https://github.com/aksingh-ops/tariff-inventory-stress-testing" target="_blank" rel="noopener">Tariff Inventory Stress Testing</a><span class="r">120 products / 4 tariff scenarios</span><p>Tests inventory and prices under tariffs from 0 to 200 percent.</p></li>
-        <li><a class="t" href="https://github.com/aksingh-ops/loan-portfolio-health-monitoring" target="_blank" rel="noopener">Loan Portfolio Health Monitoring</a><span class="r">Power BI dashboard</span><p>Tracks late payments, concentration risk and how loans move between risk groups.</p></li>
-        <li><a class="t" href="https://github.com/aksingh-ops/slo-monitoring-dashboard" target="_blank" rel="noopener">Operational SLO Monitoring Dashboard</a><span class="r">8 of 8 failures caught / 29% fewer false alarms</span><p>Anomaly detection on 140,544 platform readings.</p></li>
-        <li><a class="t" href="https://github.com/aksingh-ops/ai-exposure-youth-employment" target="_blank" rel="noopener">AI Exposure and Youth Employment</a><span class="r">13% relative decline found / 6M records</span><p>Checks a Stanford finding using public census survey data and AI usage data.</p></li>
-        <li><a class="t" href="https://github.com/aksingh-ops/iowa-election---campaign-expenditures-time-series" target="_blank" rel="noopener">Iowa Campaign Spending Forecast</a><span class="r">ARIMA and SARIMAX</span><p>Forecasts legislative committee spending from public disclosure records.</p></li>
-        <li><a class="t" href="https://github.com/aksingh-ops/cardiac-gene-expression-eda" target="_blank" rel="noopener">Cardiac Gene Expression Analysis</a><span class="r">481 genes / AUC 0.999</span><p>Finds gene signals that separate heart disease samples from healthy ones.</p></li>
-        <li><a class="t" href="https://github.com/aksingh-ops/pharma-fx-api-test-suite" target="_blank" rel="noopener">Pharma FX API Test Suite</a><span class="r">38 automated tests</span><p>Playwright and Postman tests that run on every push through GitHub Actions.</p></li>
-        <li><a class="t" href="https://github.com/aksingh-ops/imdb-airpassengers-ml-analytics" target="_blank" rel="noopener">IMDB and AirPassengers ML</a><span class="r">XGBoost RMSE 0.85</span><p>Compares regression, classification, clustering and forecasting models.</p></li>
-        <li><a class="t" href="https://github.com/aksingh-ops/network-sentiment-recommender-analytics" target="_blank" rel="noopener">Network, Sentiment and Recommender Analytics</a><span class="r">289,000 edges / SVD RMSE 1.04</span><p>PageRank, sentiment ranking and a movie recommender on public data.</p></li>
-      </ul>
-    </details>
-  </div>
-</div></section>
+  </details>
+  <details class="job">
+    <summary><span class="jt">Data Analyst, Iowa Department of Management</span><span class="m">Des Moines, IA. May 2024 to Dec 2025</span></summary>
+    <ul>
+      <li>Moved 16 state agency departments from a legacy database to GCP BigQuery. Data errors fell 35%.</li>
+      <li>Built SSIS and SSRS pipelines that cut reporting turnaround by 25% and removed four manual tasks.</li>
+      <li>Wrote query templates and documentation that cut analyst onboarding time by 25%.</li>
+    </ul>
+  </details>
+  <details class="job">
+    <summary><span class="jt">Business Intelligence Analyst, Bhushan Building Material Supplier</span><span class="m">Mumbai, India. 2021 to 2023</span></summary>
+    <ul>
+      <li>Ran four executive dashboards over 50,000+ monthly sales transactions and cut monthly reporting time by 20%.</li>
+      <li>Built inventory and sales reports that showed where pricing and stock levels could be improved.</li>
+    </ul>
+  </details>
+</section>
 
-<section id="skills"><div class="wrap row">
+<section class="panel" id="projects">
+  <h2>Projects</h2>
+  <p style="margin-bottom:1.4rem;max-width:560px">Six to start with, picked for the industries I am applying to. Every one links to the code on GitHub.</p>
+  <ul class="pl">
+    <li><a class="t" href="https://github.com/aksingh-ops/medicare-partd-adherence-gap" target="_blank" rel="noopener">Medicare Part D Adherence Gap</a><span class="r">$562.4M revenue at risk / 46 of 51 states</span><p>Finds where patients stop taking their medication and which prescribers to contact first.</p></li>
+    <li><a class="t" href="https://github.com/aksingh-ops/best-buy-marketplace-dq-audit" target="_blank" rel="noopener">Best Buy Marketplace Data Quality Audit</a><span class="r">1,040 products / 7 checks</span><p>An Excel audit that flags bad product listings and scores each seller.</p></li>
+    <li><a class="t" href="https://github.com/aksingh-ops/gbm-settlement-intelligence" target="_blank" rel="noopener">GBM Settlement Intelligence</a><span class="r">AUC 0.750 / 10,456 records</span><p>Forecasts failed trade settlements and flags trades likely to break close out rules.</p></li>
+    <li><a class="t" href="https://github.com/aksingh-ops/healthcare-claims-cohort-evaluation" target="_blank" rel="noopener">Healthcare Claims Cohort Evaluation</a><span class="r">OR 0.446 / $14.4M projected savings</span><p>Shows that a care management program lowered 30 day readmissions, using SQL and logistic regression.</p></li>
+    <li><a class="t" href="https://github.com/aksingh-ops/food-delivery-promo-ab-test" target="_blank" rel="noopener">Food Delivery Promo A/B Test</a><span class="r">$9.05M yearly risk flagged / 50,000 users</span><p>A 20% promo did not lift reorders and lost $7.42 per user. My call was No Go.</p></li>
+    <li><a class="t" href="https://github.com/aksingh-ops/AA-Crew-Absence-Prediction-Reserve-Optimization" target="_blank" rel="noopener">Crew Absence Prediction</a><span class="r">AUC 0.87 / $1.3M yearly savings / 820K records</span><p>A personal project on public flight data that predicts crew sick calls so reserve crews can be sized.</p></li>
+  </ul>
+  <details class="more">
+    <summary>12 more projects</summary>
+    <ul class="pl">
+      <li><a class="t" href="https://github.com/aksingh-ops/us-layoff-tracker" target="_blank" rel="noopener">US Layoff Tracker</a><span class="r">1.77M average monthly layoffs in 2025 / 29 states</span><p>Combines WARN notices, BLS JOLTS and Labor Department claims to track layoffs since 2023.</p></li>
+      <li><a class="t" href="https://github.com/aksingh-ops/pay-equity-anomaly-detection" target="_blank" rel="noopener">Pay Equity Anomaly Detection</a><span class="r">R² 0.9325 / 2.52% pay gap</span><p>Regression that finds pay gaps and unusual pay groups, with Alteryx for preparation.</p></li>
+      <li><a class="t" href="https://github.com/aksingh-ops/employee-attrition-risk-scoring" target="_blank" rel="noopener">Employee Attrition Risk Scoring</a><span class="r">AUC 0.748 / 1,470 employees</span><p>Scores who is likely to leave and shows the main reasons for each person.</p></li>
+      <li><a class="t" href="https://github.com/aksingh-ops/tariff-inventory-stress-testing" target="_blank" rel="noopener">Tariff Inventory Stress Testing</a><span class="r">120 products / 4 tariff scenarios</span><p>Tests inventory and prices under tariffs from 0 to 200 percent.</p></li>
+      <li><a class="t" href="https://github.com/aksingh-ops/loan-portfolio-health-monitoring" target="_blank" rel="noopener">Loan Portfolio Health Monitoring</a><span class="r">Power BI dashboard</span><p>Tracks late payments, concentration risk and how loans move between risk groups.</p></li>
+      <li><a class="t" href="https://github.com/aksingh-ops/slo-monitoring-dashboard" target="_blank" rel="noopener">Operational SLO Monitoring Dashboard</a><span class="r">8 of 8 failures caught / 29% fewer false alarms</span><p>Anomaly detection on 140,544 platform readings.</p></li>
+      <li><a class="t" href="https://github.com/aksingh-ops/ai-exposure-youth-employment" target="_blank" rel="noopener">AI Exposure and Youth Employment</a><span class="r">13% relative decline found / 6M records</span><p>Checks a Stanford finding using public census survey data and AI usage data.</p></li>
+      <li><a class="t" href="https://github.com/aksingh-ops/iowa-election---campaign-expenditures-time-series" target="_blank" rel="noopener">Iowa Campaign Spending Forecast</a><span class="r">ARIMA and SARIMAX</span><p>Forecasts legislative committee spending from public disclosure records.</p></li>
+      <li><a class="t" href="https://github.com/aksingh-ops/cardiac-gene-expression-eda" target="_blank" rel="noopener">Cardiac Gene Expression Analysis</a><span class="r">481 genes / AUC 0.999</span><p>Finds gene signals that separate heart disease samples from healthy ones.</p></li>
+      <li><a class="t" href="https://github.com/aksingh-ops/pharma-fx-api-test-suite" target="_blank" rel="noopener">Pharma FX API Test Suite</a><span class="r">38 automated tests</span><p>Playwright and Postman tests that run on every push through GitHub Actions.</p></li>
+      <li><a class="t" href="https://github.com/aksingh-ops/imdb-airpassengers-ml-analytics" target="_blank" rel="noopener">IMDB and AirPassengers ML</a><span class="r">XGBoost RMSE 0.85</span><p>Compares regression, classification, clustering and forecasting models.</p></li>
+      <li><a class="t" href="https://github.com/aksingh-ops/network-sentiment-recommender-analytics" target="_blank" rel="noopener">Network, Sentiment and Recommender Analytics</a><span class="r">289,000 edges / SVD RMSE 1.04</span><p>PageRank, sentiment ranking and a movie recommender on public data.</p></li>
+    </ul>
+  </details>
+</section>
+
+<section class="panel" id="skills">
   <h2>Skills</h2>
   <div class="plain">
-    <p><b>Databases.</b> BigQuery, SQL Server, Snowflake, DuckDB</p>
-    <p><b>Reporting.</b> Power BI, Tableau, SSRS, Looker, Excel</p>
-    <p><b>Data pipelines.</b> SSIS, Alteryx, SAP BW, Azure</p>
+    <p><b>Databases.</b> BigQuery, SQL Server, Oracle, Snowflake, DuckDB</p>
+    <p><b>Reporting.</b> Power BI, Tableau, SSRS, Looker, Looker Studio, Google Analytics 4, Excel</p>
+    <p><b>Data pipelines.</b> SSIS, SSAS, Alteryx, Power Automate, Databricks, Azure, Microsoft Fabric</p>
+    <p><b>Business systems.</b> SAP BW, JD Edwards, Boomi and EDI, Salesforce, Jira, SharePoint</p>
     <p><b>Python and statistics.</b> pandas, scikit-learn, XGBoost, statsmodels, A/B testing</p>
-    <details>
-      <summary>Education and certifications</summary>
-      <p style="margin-top:.8rem"><b>M.S. Business Analytics</b>, Iowa State University, May 2025</p>
-      <p><b>B.E. Electronics and Telecommunication</b>, University of Mumbai</p>
-      <p style="margin-top:.8rem">Salesforce Sales Operations Professional Certificate (Nov 2026)<br>Alteryx Designer Core (Apr 2026)<br>Bloomberg Market Concepts (Feb 2026)<br>Microsoft Power BI Data Analyst<br>SAP Business Analyst Professional Certificate<br>Claude AI with Google Cloud Vertex AI<br>Google Gemini in Person Training<br>Preparing Data for Analysis with Microsoft Excel</p>
-    </details>
   </div>
-</div></section>
+</section>
 
-<section id="contact"><div class="wrap row">
-  <h2>Contact</h2>
+<section class="panel" id="education">
+  <h2>Education</h2>
   <div class="plain">
-    <p class="big"><a href="mailto:singh0811akash@gmail.com">singh0811akash@gmail.com</a></p>
-    <p style="margin-top:.6rem"><a href="https://www.linkedin.com/in/akash-bhupesh-singh/" target="_blank" rel="noopener">LinkedIn</a> &nbsp; <a href="https://github.com/aksingh-ops" target="_blank" rel="noopener">GitHub</a></p>
+    <p><b>Master's in Business Analytics</b><br>Iowa State University</p>
+    <p><b>Bachelor of Engineering, Electronics and Telecommunication</b><br>University of Mumbai, India</p>
   </div>
-</div></section>
+  <div class="cert">
+    <h2 style="font-size:1.15rem;margin-bottom:.8rem">Certifications</h2>
+    <p>Salesforce Sales Operations Professional Certificate (Nov 2026)</p>
+    <p>Alteryx Designer Core (Apr 2026)</p>
+    <p>Bloomberg Market Concepts (Feb 2026)</p>
+    <p>Microsoft Power BI Data Analyst</p>
+    <p>SAP Business Analyst Professional Certificate</p>
+    <p>Claude AI with Google Cloud Vertex AI</p>
+    <p>Google Gemini in Person Training</p>
+    <p>Preparing Data for Analysis with Microsoft Excel</p>
+  </div>
+</section>
 
-<footer><div class="wrap">Akash Singh, 2026. The background video is stock footage from Pexels.</div></footer>
+<section class="panel" id="contact">
+  <h2>Contact</h2>
+  <div class="sent" id="sent">Thank you. Your message was sent and I will reply by email.</div>
+  <form action="https://formsubmit.co/singh0811akash@gmail.com" method="POST" enctype="multipart/form-data">
+    <label>Your name<input type="text" name="name" required></label>
+    <label>Your email<input type="email" name="email" required></label>
+    <label>Subject<input type="text" name="_subject" required></label>
+    <label>Message<textarea name="message" required></textarea></label>
+    <label>Attach a file (optional, up to 10 MB in total)<input type="file" name="attachment" accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.txt,.png,.jpg,.jpeg"></label>
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_next" value="https://aksingh-ops.github.io/?sent=1#contact">
+    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+    <button class="send" type="submit">Send message</button>
+    <p class="note">You can also write to <a href="mailto:singh0811akash@gmail.com">singh0811akash@gmail.com</a>, or find me on <a href="https://www.linkedin.com/in/akash-bhupesh-singh/" target="_blank" rel="noopener">LinkedIn</a> and <a href="https://github.com/aksingh-ops" target="_blank" rel="noopener">GitHub</a>.</p>
+  </form>
+</section>
+
+<footer>Akash Singh, 2026. The background video on the home page is stock footage from Pexels.</footer>
+</main>
 
 <script>
-(function(){const v=document.getElementById('bgv'),cn=navigator.connection;
-if(matchMedia('(prefers-reduced-motion: reduce)').matches||innerWidth<700||(cn&&cn.saveData)){v.removeAttribute('autoplay');v.pause();v.preload='none'}})();
+const v=document.getElementById('bgv'),cn=navigator.connection;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches||innerWidth<700||(cn&&cn.saveData);
+const links=[...document.querySelectorAll('#menu a')],panels=[...document.querySelectorAll('.panel')];
+function show(){
+  let id=(location.hash||'#home').slice(1);
+  if(!panels.some(p=>p.id===id))id='home';
+  panels.forEach(p=>p.classList.toggle('on',p.id===id));
+  links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));
+  const home=id==='home';
+  document.body.classList.toggle('ishome',home);
+  if(home&&!still){v.play().catch(()=>{})}else{v.pause()}
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',show);show();
+if(location.search.includes('sent=1')){document.getElementById('sent').style.display='block'}
 const tb=document.getElementById('tb');
 tb.onclick=()=>{const d=document.documentElement,dk=d.dataset.theme==='dark';d.dataset.theme=dk?'light':'dark';tb.textContent=dk?'Dark mode':'Light mode'};
 </script>
