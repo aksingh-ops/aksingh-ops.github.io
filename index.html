@@ -1,1045 +1,195 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Akash Singh, Data Analyst and Business Analyst. SQL, Python, Power BI, Tableau, GCP BigQuery. 18 portfolio projects across 11 industries.">
-<title>Akash Singh, Data Analyst</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akash Singh | Data Analyst | BI Analyst | SQL Developer</title>
+<meta name="description" content="Akash Singh is a data analyst with four years of experience in SQL, reporting and data migration for state government, banking, healthcare and retail.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root {
-  --navy:        #0A1628;
-  --navy-mid:    #0F2040;
-  --navy-card:   #112244;
-  --navy-border: #1a3255;
-  --gold:        #C9A84C;
-  --gold-glow:   rgba(201,168,76,0.10);
-  --white:       #F0EBE0;
-  --white-dim:   #B8C4D4;
-  --white-faint: #6a80a0;
-  --text:        #E8E2D8;
-  --radius:      6px;
-  --radius-lg:   14px;
-  --transition:  0.25s ease;
-}
-[data-theme="light"] {
-  --navy: #f5f3ef; --navy-mid: #eceae4; --navy-card: #ffffff;
-  --navy-border: #d4cec5; --white: #1a1a2e; --white-dim: #3a3a5c;
-  --white-faint: #7a7a9a; --text: #2a2a3e; --gold: #8a6820;
-  --gold-glow: rgba(138,104,32,0.08);
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+/* Colors were sampled from the background footage: near black, a mid grey and a cool light grey. */
+:root{--bg:#f1f2f3;--bg2:#e6e8ea;--card:#ffffff;--line:#cfd3d6;--ink:#14171a;--dim:#464c52;--faint:#7c838a;--accent:#2d3a44;--gold:#2d3a44;--on:#ffffff;--r:10px}
+[data-theme="dark"]{--bg:#0a0b0c;--bg2:#0f1113;--card:#141618;--line:#2a2e32;--ink:#e8eaec;--dim:#b3b9be;--faint:#73797e;--accent:#cdd4d9;--gold:#cdd4d9;--on:#0a0b0c}
+*{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--navy);color:var(--text);font-family:'Inter',sans-serif;font-size:15px;font-weight:400;line-height:1.65;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
-a{color:var(--gold);text-decoration:none;transition:opacity var(--transition)}
-a:hover{opacity:.8}
-.container{max-width:1080px;margin:0 auto;padding:0 2rem}
-.section{padding:84px 0}
-.section-label{font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem}
-.section-title{font-family:'Playfair Display',Georgia,serif;font-size:clamp(1.7rem,3vw,2.4rem);font-weight:700;color:var(--white);line-height:1.2;margin-bottom:.8rem}
-.section-sub{font-size:.95rem;color:var(--white-dim);max-width:540px;line-height:1.75}
-.divider{width:40px;height:2px;background:var(--gold);margin:.9rem 0 1.6rem}
-
-/* NAV */
-nav{position:fixed;top:0;width:100%;z-index:100;background:rgba(10,22,40,.93);backdrop-filter:blur(14px);border-bottom:1px solid var(--navy-border)}
-[data-theme="light"] nav{background:rgba(245,243,239,.93)}
-.nav-inner{max-width:1080px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:58px}
-.nav-logo{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--white);font-weight:700}
-.nav-logo span{color:var(--gold)}
-.nav-links{display:flex;gap:1.8rem;align-items:center}
-.nav-links a{font-size:.84rem;font-weight:500;color:var(--white-dim);transition:color var(--transition)}
-.nav-links a:hover{color:var(--gold);opacity:1}
-.theme-btn{background:none;border:1px solid var(--navy-border);color:var(--white-dim);cursor:pointer;padding:4px 10px;border-radius:var(--radius);font-size:.78rem;transition:all var(--transition)}
-.theme-btn:hover{border-color:var(--gold);color:var(--gold)}
-
-/* HERO */
-.hero{min-height:100vh;display:flex;align-items:center;padding-top:58px;position:relative;overflow:hidden}
-.hero::before{content:'';position:absolute;top:-30%;right:-15%;width:600px;height:600px;background:radial-gradient(circle,rgba(201,168,76,.06) 0%,transparent 70%);pointer-events:none}
-.hero-inner{display:grid;grid-template-columns:1fr auto;gap:3.5rem;align-items:center;width:100%;max-width:1080px;margin:0 auto;padding:0 2rem}
-.hero-greeting{font-size:.9rem;color:var(--gold);font-weight:500;margin-bottom:.8rem}
-.hero-name{font-family:'Playfair Display',Georgia,serif;font-size:clamp(2.6rem,5.5vw,4.2rem);font-weight:700;color:var(--white);line-height:1.1;margin-bottom:.5rem}
-.hero-role{font-size:clamp(.95rem,1.8vw,1.2rem);color:var(--gold);font-weight:500;margin-bottom:1.4rem}
-/* Tight hero intro &mdash; value prop only */
-.hero-intro{font-size:.95rem;color:var(--white-dim);max-width:480px;line-height:1.7;margin-bottom:.6rem}
-.hero-intro strong{color:var(--white)}
-.hero-seeking{font-size:.9rem;color:var(--white-faint);margin-bottom:2rem;font-style:italic}
-.hero-stats{display:flex;gap:2.2rem;margin-bottom:2.2rem;flex-wrap:wrap}
-.hero-stat-val{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:700;color:var(--gold);display:block}
-.hero-stat-key{font-size:.72rem;color:var(--white-faint);text-transform:uppercase;letter-spacing:.12em}
-.hero-cta{display:flex;gap:.9rem;flex-wrap:wrap}
-.btn-primary{background:var(--gold);color:#0A1628;padding:.65rem 1.6rem;border-radius:var(--radius);font-weight:600;font-size:.84rem;transition:all var(--transition);display:inline-block}
-.btn-primary:hover{background:#d4b55a;color:#0A1628;opacity:1;transform:translateY(-1px)}
-.btn-outline{border:1px solid var(--navy-border);color:var(--white-dim);padding:.65rem 1.6rem;border-radius:var(--radius);font-weight:500;font-size:.84rem;transition:all var(--transition);display:inline-block}
-.btn-outline:hover{border-color:var(--gold);color:var(--gold);opacity:1;transform:translateY(-1px)}
-/* Photo */
-.hero-photo-wrap{position:relative;flex-shrink:0}
-.hero-photo-ring{width:220px;height:220px;border-radius:50%;border:2px solid var(--gold);padding:5px;background:linear-gradient(135deg,var(--navy-mid),var(--navy-card))}
-.hero-photo{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;background:var(--navy-card)}
-.hero-badge{position:absolute;bottom:10px;right:-6px;background:var(--gold);color:#0A1628;font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:20px;white-space:nowrap}
-.dot{display:inline-block;width:6px;height:6px;background:#2ecc71;border-radius:50%;margin-right:4px;animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
-
-/* TICKER &mdash; slower speed, larger text, clickable */
-.ticker-bar{background:var(--navy-mid);border-top:1px solid var(--navy-border);border-bottom:1px solid var(--navy-border);padding:.95rem 0;overflow:hidden}
-.ticker-track{display:flex;gap:3.5rem;animation:ticker 50s linear infinite;width:max-content}
-.ticker-track:hover{animation-play-state:paused}
-.ticker-item{display:flex;align-items:center;gap:.6rem;white-space:nowrap;text-decoration:none}
-.ticker-item:hover .ticker-val{opacity:.8}
-.ticker-val{font-family:'Playfair Display',serif;color:var(--gold);font-size:1.05rem;font-weight:700;min-width:80px}
-.ticker-label{font-size:.82rem;color:var(--white-dim)}
-.ticker-label u{text-underline-offset:2px;text-decoration-color:rgba(201,168,76,.4)}
-@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-
-/* ABOUT */
-.about-grid{display:grid;grid-template-columns:1fr;max-width:720px;gap:3.5rem;align-items:start}
-.about-text p{color:var(--white-dim);margin-bottom:1rem;line-height:1.8}
-.about-text strong{color:var(--white)}
-/* Cert card only &mdash; no education repeat, no quick-links */
-.about-card{background:var(--navy-card);border:1px solid var(--navy-border);border-radius:var(--radius-lg);padding:1.8rem}
-.about-card-title{font-size:.72rem;text-transform:uppercase;letter-spacing:.15em;color:var(--gold);margin-bottom:1.1rem}
-.cert-list{list-style:none;display:flex;flex-direction:column;gap:.65rem}
-.cert-list li{font-size:.84rem;color:var(--white-dim);padding-left:1.1rem;position:relative}
-.cert-list li::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);width:5px;height:5px;background:var(--gold);border-radius:50%}
-
-/* EXPERIENCE &mdash; collapsible */
-.exp-list{display:flex;flex-direction:column;gap:1rem}
-.exp-item{background:var(--navy-card);border:1px solid var(--navy-border);border-radius:var(--radius-lg);overflow:hidden;transition:border-color var(--transition)}
-.exp-item:hover{border-color:rgba(201,168,76,.4)}
-.exp-header-btn{width:100%;display:flex;justify-content:space-between;align-items:center;padding:1.3rem 1.6rem;background:none;border:none;cursor:pointer;text-align:left;gap:1rem}
-.exp-header-left{display:flex;flex-direction:column;gap:.25rem}
-.exp-title{font-weight:600;color:var(--white);font-size:.95rem}
-.exp-company{font-size:.84rem;color:var(--gold)}
-.exp-header-right{display:flex;align-items:center;gap:1rem;flex-shrink:0}
-.exp-dates{font-size:.78rem;color:var(--white-faint);white-space:nowrap}
-.exp-toggle{width:26px;height:26px;border-radius:50%;border:1px solid var(--navy-border);background:none;color:var(--gold);font-size:1.1rem;line-height:1;cursor:pointer;transition:all var(--transition);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.exp-toggle:hover{background:var(--gold);color:#0A1628;border-color:var(--gold)}
-.exp-body{display:none;padding:0 1.6rem 1.3rem;border-top:1px solid var(--navy-border)}
-.exp-body.open{display:block}
-.exp-bullets{list-style:none;margin-top:1rem}
-.exp-bullets li{font-size:.84rem;color:var(--white-dim);padding-left:1.1rem;position:relative;margin-bottom:.45rem;line-height:1.6}
-.exp-bullets li::before{content:'-';position:absolute;left:0;color:var(--gold)}
-.exp-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.9rem}
-.exp-tag{font-size:.72rem;padding:3px 9px;border-radius:20px;background:var(--gold-glow);border:1px solid var(--navy-border);color:var(--white-dim)}
-
-/* SKILLS &mdash; clickable, link to GitHub */
-.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.2rem}
-.skill-group{background:var(--navy-card);border:1px solid var(--navy-border);border-radius:var(--radius-lg);padding:1.4rem;transition:border-color var(--transition),transform var(--transition)}
-.skill-group:hover{border-color:var(--gold);transform:translateY(-2px)}
-.skill-group-name{font-weight:600;color:var(--white);font-size:.9rem;margin-bottom:.9rem}
-.skill-tags{display:flex;flex-wrap:wrap;gap:.4rem}
-.skill-tag{font-size:.72rem;padding:3px 9px;border-radius:20px;background:var(--gold-glow);border:1px solid var(--navy-border);color:var(--white-dim);transition:all var(--transition);text-decoration:none;display:inline-block}
-.skill-tag:hover{background:var(--gold);color:#0A1628;border-color:var(--gold);opacity:1}
-
-/* INDUSTRY &mdash; badges link to GitHub */
-.industry-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.4rem}
-.industry-badge{font-size:.72rem;font-weight:500;padding:5px 13px;border-radius:20px;color:rgba(255,255,255,.85);text-decoration:none;transition:all var(--transition);display:inline-block}
-.industry-badge:hover{transform:translateY(-2px);opacity:.85}
-
-/* PROJECTS &mdash; collapsed cards, expand on click */
-.filter-row{display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:1.8rem}
-.filter-btn{font-size:.78rem;padding:5px 13px;border-radius:20px;cursor:pointer;border:1px solid var(--navy-border);background:transparent;color:var(--white-dim);transition:all var(--transition)}
-.filter-btn:hover,.filter-btn.active{background:var(--gold);border-color:var(--gold);color:#0A1628;font-weight:600}
-.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.3rem}
-.project-card{background:var(--navy-card);border:1px solid var(--navy-border);border-radius:var(--radius-lg);overflow:hidden;transition:border-color var(--transition),transform var(--transition);cursor:pointer}
-.project-card:hover{border-color:rgba(201,168,76,.4);transform:translateY(-2px)}
-.project-card.expanded{border-color:var(--gold)}
-.project-head{padding:1.3rem 1.4rem;display:flex;justify-content:space-between;align-items:flex-start;gap:.8rem}
-.project-head-left{flex:1}
-.project-domain{font-size:.72rem;text-transform:uppercase;letter-spacing:.14em;color:var(--gold);margin-bottom:.4rem}
-.project-title{font-weight:600;color:var(--white);font-size:.93rem;line-height:1.35}
-.project-metric-inline{font-size:.78rem;color:var(--gold);margin-top:.35rem;font-weight:600}
-.project-toggle{width:24px;height:24px;border-radius:50%;border:1px solid var(--navy-border);background:none;color:var(--gold);font-size:1rem;line-height:1;cursor:pointer;transition:all var(--transition);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
-.project-toggle:hover{background:var(--gold);color:#0A1628;border-color:var(--gold)}
-.project-body{display:none;padding:0 1.4rem 1.3rem;border-top:1px solid var(--navy-border)}
-.project-body.open{display:block}
-.project-desc{font-size:.84rem;color:var(--white-dim);line-height:1.65;margin-top:1rem;margin-bottom:.9rem}
-.project-stack{display:flex;flex-wrap:wrap;gap:.38rem;margin-bottom:.9rem}
-.stack-tag{font-size:.72rem;padding:2px 8px;border-radius:20px;background:var(--gold-glow);border:1px solid var(--navy-border);color:var(--white-dim)}
-.project-link{font-size:.82rem;color:var(--gold);font-weight:500;display:inline-flex;align-items:center;gap:4px;transition:gap var(--transition)}
-.project-link:hover{gap:7px;opacity:.8}
-
-/* CONTACT */
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
-.contact-links{display:flex;flex-direction:column;gap:.9rem}
-.contact-link{display:flex;align-items:center;gap:.8rem;padding:.85rem 1.1rem;background:var(--navy-card);border:1px solid var(--navy-border);border-radius:var(--radius-lg);color:var(--white-dim);font-size:.84rem;transition:all var(--transition)}
-.contact-link:hover{border-color:var(--gold);color:var(--gold);opacity:1;transform:translateX(3px)}
-.contact-icon{font-size:1rem;width:22px;flex-shrink:0}
-.contact-card{background:var(--navy-card);border:1px solid var(--navy-border);border-radius:var(--radius-lg);padding:1.8rem}
-.contact-card p{color:var(--white-dim);font-size:.9rem;line-height:1.75;margin-bottom:1.2rem}
-
-/* FOOTER */
-footer{border-top:1px solid var(--navy-border);padding:1.8rem 0;text-align:center;font-size:.78rem;color:var(--white-faint)}
-
-/* ANIMATIONS */
-.fade-in{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
-.fade-in.visible{opacity:1;transform:translateY(0)}
-
-@media(max-width:768px){
-  .hero-inner{grid-template-columns:1fr;text-align:center}
-  .hero-photo-wrap{display:flex;justify-content:center;order:-1}
-  .hero-photo-ring{width:170px;height:170px}
-  .hero-stats{justify-content:center}
-  .hero-cta{justify-content:center}
-  .hero-intro{margin:0 auto .6rem}
-  .about-grid,.contact-grid{grid-template-columns:1fr}
-  .nav-links a:not(.theme-btn):not(:last-child){display:none}
-}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 'Public Sans',Arial,sans-serif}
+a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--mute)}
+a:hover{text-decoration-color:var(--ink)}
+#bgv{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.5}
+[data-theme="light"] #bgv{filter:invert(1);opacity:.1}
+.shade{position:fixed;inset:0;z-index:-1;background:var(--shade)}
+.wrap{max-width:900px;margin:0 auto;padding:0 1.5rem}
+header{padding:1.2rem 0}
+header .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
+nav{display:flex;gap:1.3rem;font-size:.92rem;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--ink)}
+.tb{background:none;border:0;color:var(--mute);font:inherit;font-size:.92rem;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.tb:hover{color:var(--ink)}
+.hero{padding:9vh 0 7vh}
+.hero .wrap{display:flex;gap:2.5rem;align-items:flex-start;justify-content:space-between}
+.hero img{width:150px;height:150px;object-fit:cover;border-radius:4px;flex-shrink:0}
+h1{font-size:clamp(2.2rem,5.5vw,3.4rem);line-height:1.08;font-weight:700;letter-spacing:-.02em}
+.role{margin:.5rem 0 1.4rem;font-size:1.15rem;color:var(--mute)}
+.hero p{max-width:560px;margin-bottom:.8rem}
+.hero .role{max-width:none}
+.links{margin-top:1.3rem;display:flex;gap:1.4rem;flex-wrap:wrap;font-weight:500}
+section{padding:3rem 0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:170px 1fr;gap:1.5rem}
+h2{font-family:'IBM Plex Mono',monospace;font-size:.8rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding-top:.35rem}
+dl{display:grid;grid-template-columns:110px 1fr;gap:.55rem 1rem}
+dt{color:var(--mute)}
+.job{margin-bottom:1.8rem}
+.job h3{font-size:1.02rem;font-weight:600}
+.job .m{color:var(--mute);font-size:.9rem;margin-bottom:.5rem}
+.job ul{margin-left:1.1rem}.job li{margin-bottom:.3rem}
+.pl{list-style:none}
+.pl li{padding:1rem 0;border-bottom:1px solid var(--line)}
+.pl li:first-child{padding-top:0}
+.pl .t{font-weight:600}
+.pl .r{font-family:'IBM Plex Mono',monospace;font-size:.82rem;color:var(--mute);display:block;margin:.1rem 0 .3rem}
+.pl p{max-width:620px}
+details{margin-top:1.2rem}
+summary{cursor:pointer;font-weight:500;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--mute)}
+details[open] summary{margin-bottom:1rem}
+.plain p{margin-bottom:.6rem}.plain b{font-weight:600}
+.big{font-size:1.4rem;font-weight:600;letter-spacing:-.01em}
+footer{padding:2rem 0 3rem;border-top:1px solid var(--line);color:var(--mute);font-size:.88rem}
+@media(max-width:700px){.row{grid-template-columns:1fr;gap:.6rem}.hero .wrap{flex-direction:column-reverse}dl{grid-template-columns:90px 1fr}}
 </style>
-<meta name="theme-color" content="#0A1628" id="meta-theme">
 </head>
-<body data-theme="light">
+<body>
+<video id="bgv" poster="hero-poster.jpg" autoplay muted loop playsinline preload="metadata"><source src="hero.webm" type="video/webm"><source src="hero.mp4" type="video/mp4"></video>
+<div class="shade"></div>
 
-<!-- NAV -->
-<nav>
-  <div class="nav-inner">
-    <div class="nav-logo">A<span>.</span>Singh</div>
-    <div class="nav-links">
-      <a href="#about">About</a>
-      <a href="#experience">Experience</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
-      <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle color theme">Dark</button>
-    </div>
-  </div>
-</nav>
+<header><div class="wrap">
+  <nav>
+    <a href="#top">Home</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+  </nav>
+  <button class="tb" id="tb">Light mode</button>
+</div></header>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-inner">
-    <div>
-      <p class="hero-greeting">Hi, I am</p>
-      <h1 class="hero-name">Akash Singh</h1>
-      <p class="hero-role">Data Analyst &amp; Business Analyst</p>
-      <p class="hero-intro">
-        I turn raw data into the moment a leader says <em style="color:var(--white);font-style:italic">"now I know what to do."</em>
-        SQL pipelines, statistical modeling, and executive insights. Built completely,
-        documented thoroughly, and grounded in <strong>real business impact</strong>.
-      </p>
-      <p class="hero-seeking">Looking for the right team where data shapes how decisions get made.</p>
-      <div class="hero-stats">
-        <div><span class="hero-stat-val">18</span><span class="hero-stat-key">Projects</span></div>
-        <div><span class="hero-stat-val">11</span><span class="hero-stat-key">Industries</span></div>
-        <div><span class="hero-stat-val">4</span><span class="hero-stat-key">Years Exp</span></div>
-        <div><span class="hero-stat-val">35%</span><span class="hero-stat-key">Error Reduction</span></div>
-      </div>
-      <div class="hero-cta">
-        <a href="#projects" class="btn-primary">View Projects</a>
-        <a href="https://www.linkedin.com/in/akash-bhupesh-singh/" target="_blank" class="btn-outline">LinkedIn</a>
-        <a href="https://github.com/aksingh-ops" target="_blank" class="btn-outline">GitHub</a>
-      </div>
-    </div>
-    <div class="hero-photo-wrap">
-      <div class="hero-photo-ring">
-        <img src="https://avatars.githubusercontent.com/aksingh-ops" alt="Akash Singh" class="hero-photo"
-          onerror="this.style.background='linear-gradient(135deg,#112244,#1a3255)';this.removeAttribute('src')"/>
-      </div>
-      <div class="hero-badge"><span class="dot"></span>Open to Work</div>
-    </div>
-  </div>
-</section>
-
-<!-- TICKER: slower, linked, larger text -->
-<div class="ticker-bar">
-  <div class="ticker-track">
-    <a href="https://github.com/aksingh-ops/gbm-settlement-intelligence" target="_blank" class="ticker-item">
-      <span class="ticker-val">AUC 0.750</span>
-      <span class="ticker-label">SLO breach prediction &middot; <u>GBM Settlement Intelligence</u></span>
-    </a>
-    <a href="https://github.com/aksingh-ops/medicare-partd-adherence-gap" target="_blank" class="ticker-item">
-      <span class="ticker-val">$562M</span>
-      <span class="ticker-label">Revenue at risk &middot; <u>Medicare Part D</u></span>
-    </a>
-    <a href="https://github.com/aksingh-ops/AA-Crew-Absence-Prediction-Reserve-Optimization" target="_blank" class="ticker-item">
-      <span class="ticker-val">$1.3M</span>
-      <span class="ticker-label">Reserve savings &middot; <u>AA Crew Absence Model</u></span>
-    </a>
-    <a href="https://github.com/aksingh-ops/healthcare-claims-cohort-evaluation" target="_blank" class="ticker-item">
-      <span class="ticker-val">OR 0.446</span>
-      <span class="ticker-label">Care Management effect &middot; <u>Healthcare Claims Cohort</u></span>
-    </a>
-    <a href="https://github.com/aksingh-ops/food-delivery-promo-ab-test" target="_blank" class="ticker-item">
-      <span class="ticker-val">$9.05M</span>
-      <span class="ticker-label">Annual risk flagged &middot; <u>Food Delivery A/B Test</u></span>
-    </a>
-    <a href="https://github.com/aksingh-ops/pharma-fx-api-test-suite" target="_blank" class="ticker-item">
-      <span class="ticker-val">38 Tests</span>
-      <span class="ticker-label">Automated API tests &middot; <u>Pharma FX API Test Suite</u></span>
-    </a>
-    <a href="https://github.com/aksingh-ops/pay-equity-anomaly-detection" target="_blank" class="ticker-item">
-      <span class="ticker-val">R&#178; 0.93</span>
-      <span class="ticker-label">Pay equity model &middot; <u>Pay Equity Anomaly Detection</u></span>
-    </a>
-    <a href="https://github.com/aksingh-ops/slo-monitoring-dashboard" target="_blank" class="ticker-item">
-      <span class="ticker-val">100%</span>
-      <span class="ticker-label">Failure detection rate &middot; <u>SLO Monitoring Dashboard</u></span>
-    </a>
-    <a href="https://github.com/aksingh-ops/us-layoff-tracker" target="_blank" class="ticker-item">
-      <span class="ticker-val">1.77M</span>
-      <span class="ticker-label">Avg monthly layoffs 2025 &middot; <u>US Layoff Tracker</u></span>
-    </a>
-    <!-- Duplicate for seamless loop -->
-    <a href="https://github.com/aksingh-ops/gbm-settlement-intelligence" target="_blank" class="ticker-item">
-      <span class="ticker-val">AUC 0.750</span>
-      <span class="ticker-label">SLO breach prediction &middot; <u>GBM Settlement Intelligence</u></span>
-    </a>
-    <a href="https://github.com/aksingh-ops/medicare-partd-adherence-gap" target="_blank" class="ticker-item">
-      <span class="ticker-val">$562M</span>
-      <span class="ticker-label">Revenue at risk &middot; <u>Medicare Part D</u></span>
-    </a>
-    <a href="https://github.com/aksingh-ops/AA-Crew-Absence-Prediction-Reserve-Optimization" target="_blank" class="ticker-item">
-      <span class="ticker-val">$1.3M</span>
-      <span class="ticker-label">Reserve savings &middot; <u>AA Crew Absence Model</u></span>
-    </a>
-    <a href="https://github.com/aksingh-ops/healthcare-claims-cohort-evaluation" target="_blank" class="ticker-item">
-      <span class="ticker-val">OR 0.446</span>
-      <span class="ticker-label">Care Management effect &middot; <u>Healthcare Claims Cohort</u></span>
-    </a>
-    <a href="https://github.com/aksingh-ops/food-delivery-promo-ab-test" target="_blank" class="ticker-item">
-      <span class="ticker-val">$9.05M</span>
-      <span class="ticker-label">Annual risk flagged &middot; <u>Food Delivery A/B Test</u></span>
-    </a>
-    <a href="https://github.com/aksingh-ops/pharma-fx-api-test-suite" target="_blank" class="ticker-item">
-      <span class="ticker-val">38 Tests</span>
-      <span class="ticker-label">Automated API tests &middot; <u>Pharma FX API Test Suite</u></span>
-    </a>
-    <a href="https://github.com/aksingh-ops/pay-equity-anomaly-detection" target="_blank" class="ticker-item">
-      <span class="ticker-val">R&#178; 0.93</span>
-      <span class="ticker-label">Pay equity model &middot; <u>Pay Equity Anomaly Detection</u></span>
-    </a>
-    <a href="https://github.com/aksingh-ops/slo-monitoring-dashboard" target="_blank" class="ticker-item">
-      <span class="ticker-val">100%</span>
-      <span class="ticker-label">Failure detection rate &middot; <u>SLO Monitoring Dashboard</u></span>
-    </a>
-    <a href="https://github.com/aksingh-ops/us-layoff-tracker" target="_blank" class="ticker-item">
-      <span class="ticker-val">1.77M</span>
-      <span class="ticker-label">Avg monthly layoffs 2025 &middot; <u>US Layoff Tracker</u></span>
-    </a>
-  </div>
-</div>
-
-<!-- ABOUT: 3 paragraphs + Certifications card only, no repeated quick-links -->
-<section class="section" id="about">
-  <div class="container">
-    <div class="fade-in">
-      <p class="section-label">About</p>
-      <h2 class="section-title">Data that drives decisions</h2>
-      <div class="divider"></div>
-    </div>
-    <div class="about-grid">
-      <div class="about-text fade-in">
-        <p>
-          What genuinely excites me about data is not the technical side, though I enjoy that too.
-          It is watching an organization shift how it operates because someone finally had the right
-          information at the right time. That connection between a well built analysis and a smarter
-          business decision is what I care about most in this work.
-        </p>
-        <p>
-          My background covers a few different contexts. I have worked on large scale government
-          data migrations, built BI reporting for financial services clients, and designed
-          predictive models across industries from healthcare to aviation. Each one taught me
-          something different about how organizations actually use data versus how they think they use it.
-        </p>
-        <p>
-          The projects on this site are the clearest picture of how I think. Eighteen problems,
-          eleven industries, each one worked from scratch with a real question and a documented answer.
-          That is how I approach work too.
-        </p>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- EXPERIENCE: collapsible + / - -->
-<section class="section" id="experience" style="background:var(--navy-mid)">
-  <div class="container">
-    <div class="fade-in">
-      <p class="section-label">Experience</p>
-      <h2 class="section-title">Analytics that moved the needle</h2>
-      <div class="divider"></div>
-    </div>
-    <div class="exp-list fade-in">
-
-      <div class="exp-item">
-        <button class="exp-header-btn" onclick="toggleExp(this)">
-          <div class="exp-header-left">
-            <span class="exp-title">Data Analyst</span>
-            <span class="exp-company">Benda Infotech &middot; Chicago, IL</span>
-          </div>
-          <div class="exp-header-right">
-            <span class="exp-dates">Feb 2026 to Present</span>
-            <div class="exp-toggle">+</div>
-          </div>
-        </button>
-        <div class="exp-body">
-          <ul class="exp-bullets">
-            <li>Build SQL Server and Tableau reporting solutions for banking and financial services clients, improving data accessibility by 15% and reducing processing time by 20%.</li>
-            <li>Design and deliver 5 analytical frameworks covering data quality, operational KPIs, and portfolio performance monitoring for enterprise clients.</li>
-            <li>Improve data reliability by 20% through validation pipelines and source to target reconciliation across multi system environments.</li>
-            <li>Coordinate with stakeholders across client organizations to translate business requirements into production ready BI solutions.</li>
-          </ul>
-          <div class="exp-tags">
-            <span class="exp-tag">SQL Server</span><span class="exp-tag">Tableau</span>
-            <span class="exp-tag">SSIS</span><span class="exp-tag">SSRS</span>
-            <span class="exp-tag">SAP BW</span><span class="exp-tag">Snowflake</span>
-            <span class="exp-tag">Power BI</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="exp-item">
-        <button class="exp-header-btn" onclick="toggleExp(this)">
-          <div class="exp-header-left">
-            <span class="exp-title">Data Analyst</span>
-            <span class="exp-company">Iowa Department of Management &middot; Des Moines, IA</span>
-          </div>
-          <div class="exp-header-right">
-            <span class="exp-dates">May 2024 to Dec 2025</span>
-            <div class="exp-toggle">+</div>
-          </div>
-        </button>
-        <div class="exp-body">
-          <ul class="exp-bullets">
-            <li>Migrated 16 state agency departments from Tyler Technologies legacy RDBMS to GCP BigQuery, reducing reconciliation errors by 35% and eliminating 4 manual tasks consuming 30+ hours monthly.</li>
-            <li>Built ETL pipelines and automated reporting workflows with SSIS and SSRS, cutting reporting turnaround by 25% and improving data accuracy by 15%.</li>
-            <li>Coordinated 10+ vendor relationships and cross agency data governance requirements across the statewide analytics platform migration.</li>
-            <li>Reduced analyst onboarding time by 25% through documentation standards and reusable query templates adopted across all 16 state agency departments.</li>
-          </ul>
-          <div class="exp-tags">
-            <span class="exp-tag">GCP BigQuery</span><span class="exp-tag">SSIS</span>
-            <span class="exp-tag">SSRS</span><span class="exp-tag">SSAS</span>
-            <span class="exp-tag">Microsoft Access</span><span class="exp-tag">Power BI</span>
-            <span class="exp-tag">Alteryx</span><span class="exp-tag">Jira</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="exp-item">
-        <button class="exp-header-btn" onclick="toggleExp(this)">
-          <div class="exp-header-left">
-            <span class="exp-title">Business Intelligence Analyst</span>
-            <span class="exp-company">Bhushan Building Material Supplier &middot; Mumbai, India</span>
-          </div>
-          <div class="exp-header-right">
-            <span class="exp-dates">2021 to 2023</span>
-            <div class="exp-toggle">+</div>
-          </div>
-        </button>
-        <div class="exp-body">
-          <ul class="exp-bullets">
-            <li>Designed and maintained 4 executive dashboards tracking 50,000+ monthly transactions, reducing monthly reporting time by 20%.</li>
-            <li>Built inventory and sales analytics pipelines that identified pricing and stock optimization opportunities across product lines.</li>
-          </ul>
-          <div class="exp-tags">
-            <span class="exp-tag">SQL</span><span class="exp-tag">Excel</span>
-            <span class="exp-tag">Power BI</span><span class="exp-tag">Data Visualization</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- SKILLS: each tag links to best matching repo -->
-<section class="section" id="skills">
-  <div class="container">
-    <div class="fade-in">
-      <p class="section-label">Technical Skills</p>
-      <h2 class="section-title">Tools I use every day</h2>
-      <div class="divider"></div>
-      <p class="section-sub" style="margin-bottom:2rem">Click any skill or industry to see it in action on GitHub.</p>
-    </div>
-    <div class="skills-grid fade-in">
-      <div class="skill-group">
-        <p class="skill-group-name">SQL and Databases</p>
-        <div class="skill-tags">
-          <a href="https://github.com/aksingh-ops/gbm-settlement-intelligence" target="_blank" class="skill-tag">SQL Server</a>
-          <a href="https://github.com/aksingh-ops/gbm-settlement-intelligence" target="_blank" class="skill-tag">DuckDB</a>
-          <a href="https://github.com/aksingh-ops/medicare-partd-adherence-gap" target="_blank" class="skill-tag">BigQuery</a>
-          <a href="https://github.com/aksingh-ops/gbm-settlement-intelligence" target="_blank" class="skill-tag">PostgreSQL</a>
-          <a href="https://github.com/aksingh-ops/gbm-settlement-intelligence" target="_blank" class="skill-tag">Snowflake</a>
-          <a href="https://github.com/aksingh-ops/gbm-settlement-intelligence" target="_blank" class="skill-tag">Window Functions</a>
-          <a href="https://github.com/aksingh-ops/gbm-settlement-intelligence" target="_blank" class="skill-tag">CTEs</a>
-        </div>
-      </div>
-      <div class="skill-group">
-        <p class="skill-group-name">BI and Visualization</p>
-        <div class="skill-tags">
-          <a href="https://github.com/aksingh-ops/loan-portfolio-health-monitoring" target="_blank" class="skill-tag">Power BI</a>
-          <a href="https://github.com/aksingh-ops/gbm-settlement-intelligence" target="_blank" class="skill-tag">Tableau</a>
-          <a href="https://github.com/aksingh-ops/loan-portfolio-health-monitoring" target="_blank" class="skill-tag">Looker</a>
-          <a href="https://github.com/aksingh-ops/medicare-partd-adherence-gap" target="_blank" class="skill-tag">SSRS</a>
-          <a href="https://github.com/aksingh-ops/best-buy-marketplace-dq-audit" target="_blank" class="skill-tag">Excel</a>
-          <a href="https://github.com/aksingh-ops/best-buy-marketplace-dq-audit" target="_blank" class="skill-tag">Power Query</a>
-        </div>
-      </div>
-      <div class="skill-group">
-        <p class="skill-group-name">Python and ML</p>
-        <div class="skill-tags">
-          <a href="https://github.com/aksingh-ops/AA-Crew-Absence-Prediction-Reserve-Optimization" target="_blank" class="skill-tag">XGBoost</a>
-          <a href="https://github.com/aksingh-ops/AA-Crew-Absence-Prediction-Reserve-Optimization" target="_blank" class="skill-tag">SHAP</a>
-          <a href="https://github.com/aksingh-ops/gbm-settlement-intelligence" target="_blank" class="skill-tag">SARIMAX</a>
-          <a href="https://github.com/aksingh-ops/employee-attrition-risk-scoring" target="_blank" class="skill-tag">scikit-learn</a>
-          <a href="https://github.com/aksingh-ops/employee-attrition-risk-scoring" target="_blank" class="skill-tag">SMOTE</a>
-          <a href="https://github.com/aksingh-ops/healthcare-claims-cohort-evaluation" target="_blank" class="skill-tag">statsmodels</a>
-          <a href="https://github.com/aksingh-ops/food-delivery-promo-ab-test" target="_blank" class="skill-tag">scipy</a>
-        </div>
-      </div>
-      <div class="skill-group">
-        <p class="skill-group-name">ETL and Data Engineering</p>
-        <div class="skill-tags">
-          <a href="https://github.com/aksingh-ops/pay-equity-anomaly-detection" target="_blank" class="skill-tag">Alteryx</a>
-          <a href="https://github.com/aksingh-ops/medicare-partd-adherence-gap" target="_blank" class="skill-tag">SSIS</a>
-          <a href="https://github.com/aksingh-ops/medicare-partd-adherence-gap" target="_blank" class="skill-tag">SSAS</a>
-          <a href="https://github.com/aksingh-ops/gbm-settlement-intelligence" target="_blank" class="skill-tag">SAP BW</a>
-          <a href="https://github.com/aksingh-ops/gbm-settlement-intelligence" target="_blank" class="skill-tag">ETL Pipeline Design</a>
-        </div>
-      </div>
-      <div class="skill-group">
-        <p class="skill-group-name">Statistics and Testing</p>
-        <div class="skill-tags">
-          <a href="https://github.com/aksingh-ops/food-delivery-promo-ab-test" target="_blank" class="skill-tag">A/B Testing</a>
-          <a href="https://github.com/aksingh-ops/healthcare-claims-cohort-evaluation" target="_blank" class="skill-tag">Chi Square</a>
-          <a href="https://github.com/aksingh-ops/healthcare-claims-cohort-evaluation" target="_blank" class="skill-tag">Logistic Regression</a>
-          <a href="https://github.com/aksingh-ops/pay-equity-anomaly-detection" target="_blank" class="skill-tag">OLS Regression</a>
-          <a href="https://github.com/aksingh-ops/slo-monitoring-dashboard" target="_blank" class="skill-tag">Anomaly Detection</a>
-          <a href="https://github.com/aksingh-ops/food-delivery-promo-ab-test" target="_blank" class="skill-tag">Power Analysis</a>
-        </div>
-      </div>
-      <div class="skill-group">
-        <p class="skill-group-name">API Testing and Automation</p>
-        <div class="skill-tags">
-          <a href="https://github.com/aksingh-ops/pharma-fx-api-test-suite" target="_blank" class="skill-tag">Playwright</a>
-          <a href="https://github.com/aksingh-ops/pharma-fx-api-test-suite" target="_blank" class="skill-tag">TypeScript</a>
-          <a href="https://github.com/aksingh-ops/pharma-fx-api-test-suite" target="_blank" class="skill-tag">Postman</a>
-          <a href="https://github.com/aksingh-ops/pharma-fx-api-test-suite" target="_blank" class="skill-tag">GitHub Actions</a>
-          <a href="https://github.com/aksingh-ops/pharma-fx-api-test-suite" target="_blank" class="skill-tag">Newman CLI</a>
-          <a href="https://github.com/aksingh-ops/pharma-fx-api-test-suite" target="_blank" class="skill-tag">REST APIs</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- Industry badges linking to strongest project in each domain -->
-    <div class="fade-in" style="margin-top:2.2rem">
-      <p class="section-label" style="margin-bottom:.5rem">Industry Coverage</p>
-      <div class="industry-row">
-        <a href="https://github.com/aksingh-ops/medicare-partd-adherence-gap" target="_blank" class="industry-badge" style="background:#1A5276">Healthcare and Pharmacy</a>
-        <a href="https://github.com/aksingh-ops/gbm-settlement-intelligence" target="_blank" class="industry-badge" style="background:#6C3483">Financial Services and GBM</a>
-        <a href="https://github.com/aksingh-ops/AA-Crew-Absence-Prediction-Reserve-Optimization" target="_blank" class="industry-badge" style="background:#27496D">Aviation and Transportation</a>
-        <a href="https://github.com/aksingh-ops/food-delivery-promo-ab-test" target="_blank" class="industry-badge" style="background:#B7950B">Food Delivery and Marketplace</a>
-        <a href="https://github.com/aksingh-ops/best-buy-marketplace-dq-audit" target="_blank" class="industry-badge" style="background:#0A3161">Retail and E commerce</a>
-        <a href="https://github.com/aksingh-ops/tariff-inventory-stress-testing" target="_blank" class="industry-badge" style="background:#1a5296">Supply Chain and Operations</a>
-        <a href="https://github.com/aksingh-ops/pay-equity-anomaly-detection" target="_blank" class="industry-badge" style="background:#14532d">HR and People Analytics</a>
-        <a href="https://github.com/aksingh-ops/medicare-partd-adherence-gap" target="_blank" class="industry-badge" style="background:#37474F">Government and Public Sector</a>
-        <a href="https://github.com/aksingh-ops/pharma-fx-api-test-suite" target="_blank" class="industry-badge" style="background:#2C3E50">API Testing and Automation</a>
-        <a href="https://github.com/aksingh-ops/cardiac-gene-expression-eda" target="_blank" class="industry-badge" style="background:#117A65">Computational Biology</a>
-        <a href="https://github.com/aksingh-ops/ai-exposure-youth-employment" target="_blank" class="industry-badge" style="background:#6D4C41">Labor Economics and AI Policy</a>
-        <a href="https://github.com/aksingh-ops/us-layoff-tracker" target="_blank" class="industry-badge" style="background:#4A235A">Workforce and Layoff Analytics</a>
-      </div>
-    </div>
-
-    <div class="fade-in" style="margin-top:2rem">
-      <p class="section-label" style="margin-bottom:.5rem">Certifications</p>
-      <div style="display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.9rem">
-        <span style="font-size:.78rem;padding:6px 14px;border-radius:20px;background:var(--navy-card);border:1px solid var(--navy-border);color:var(--white-dim)">Salesforce Sales Operations Professional Certificate, Nov 2026</span>
-        <span style="font-size:.78rem;padding:6px 14px;border-radius:20px;background:var(--navy-card);border:1px solid var(--navy-border);color:var(--white-dim)">Alteryx Designer Core, Apr 2026 (85.6%)</span>
-        <span style="font-size:.78rem;padding:6px 14px;border-radius:20px;background:var(--navy-card);border:1px solid var(--navy-border);color:var(--white-dim)">Bloomberg Market Concepts, Feb 2026</span>
-        <span style="font-size:.78rem;padding:6px 14px;border-radius:20px;background:var(--navy-card);border:1px solid var(--navy-border);color:var(--white-dim)">Google Gemini in Person Training</span>
-        <span style="font-size:.78rem;padding:6px 14px;border-radius:20px;background:var(--navy-card);border:1px solid var(--navy-border);color:var(--white-dim)">Microsoft Power BI Data Analyst</span>
-        <span style="font-size:.78rem;padding:6px 14px;border-radius:20px;background:var(--navy-card);border:1px solid var(--navy-border);color:var(--white-dim)">SAP Business Analyst Professional Certificate</span>
-        <span style="font-size:.78rem;padding:6px 14px;border-radius:20px;background:var(--navy-card);border:1px solid var(--navy-border);color:var(--white-dim)">Claude AI with Google Cloud Vertex AI</span>
-        <span style="font-size:.78rem;padding:6px 14px;border-radius:20px;background:var(--navy-card);border:1px solid var(--navy-border);color:var(--white-dim)">Preparing Data for Analysis with Microsoft Excel</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS: collapsed cards, click + to expand -->
-<section class="section" id="projects" style="background:var(--navy-mid)">
-  <div class="container">
-    <div class="fade-in">
-      <p class="section-label">Portfolio</p>
-      <h2 class="section-title">18 projects across 11 industries</h2>
-      <div class="divider"></div>
-      <p class="section-sub" style="margin-bottom:1.6rem">Click any card to expand details, tools, and GitHub link.</p>
-    </div>
-    <div class="filter-row fade-in">
-      <button class="filter-btn active" data-filter="all">All</button>
-      <button class="filter-btn" data-filter="sql">SQL</button>
-      <button class="filter-btn" data-filter="ml">ML</button>
-      <button class="filter-btn" data-filter="ba">Business Analyst</button>
-      <button class="filter-btn" data-filter="healthcare">Healthcare</button>
-      <button class="filter-btn" data-filter="finance">Finance</button>
-      <button class="filter-btn" data-filter="api">API Testing</button>
-      <button class="filter-btn" data-filter="excel">Excel</button>
-      <button class="filter-btn" data-filter="biomedical">Biomedical</button>
-    </div>
-    <div class="projects-grid fade-in">
-
-      <div class="project-card" data-tags="sql ml finance">
-        <div class="project-head" onclick="toggleCard(this.parentElement)">
-          <div class="project-head-left">
-            <div class="project-domain">Financial Services / GBM Operations</div>
-            <div class="project-title">GBM Settlement Intelligence</div>
-            <div class="project-metric-inline">AUC 0.750 &middot; MAPE 11.51% &middot; 10,456 records</div>
-          </div>
-          <button class="project-toggle" onclick="event.stopPropagation();toggleCard(this.closest('.project-card'))">+</button>
-        </div>
-        <div class="project-body">
-          <p class="project-desc">Trade settlement fail rate monitoring, counterparty risk ranking, and SLO breach prediction for GBM operations, built on SEC Regulation SHO Rules 203 and 204 with 8 published industry references. SARIMAX forecasts daily fail volumes 30 days ahead. XGBoost predicts which trades breach T plus 4 mandatory close out before it happens.</p>
-          <div class="project-stack">
-            <span class="stack-tag">DuckDB SQL</span><span class="stack-tag">Python</span>
-            <span class="stack-tag">XGBoost</span><span class="stack-tag">SARIMAX</span>
-            <span class="stack-tag">SHAP</span><span class="stack-tag">SEC FTD Data</span>
-          </div>
-          <a href="https://github.com/aksingh-ops/gbm-settlement-intelligence" target="_blank" class="project-link">View on GitHub <svg viewBox="0 0 20 20" fill="currentColor" width="12" height="12"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></a>
-        </div>
-      </div>
-
-      <div class="project-card" data-tags="sql ml healthcare">
-        <div class="project-head" onclick="toggleCard(this.parentElement)">
-          <div class="project-head-left">
-            <div class="project-domain">Healthcare / Claims Analytics</div>
-            <div class="project-title">Healthcare Claims Cohort Evaluation</div>
-            <div class="project-metric-inline">OR 0.446 &middot; ARR 12.6 pp &middot; $14.4M savings</div>
-          </div>
-          <button class="project-toggle" onclick="event.stopPropagation();toggleCard(this.closest('.project-card'))">+</button>
-        </div>
-        <div class="project-body">
-          <p class="project-desc">30 day hospital readmission cohort analysis on 5,000 patients from a CMS SynPUF modeled claims dataset. SQL cohort construction with LEFT JOIN date range window, chi square hypothesis testing, and multivariate logistic regression to evaluate Care Management program impact and project $14.4M annual savings.</p>
-          <div class="project-stack">
-            <span class="stack-tag">Python</span><span class="stack-tag">SQL</span>
-            <span class="stack-tag">Chi Square</span><span class="stack-tag">Logistic Regression</span>
-            <span class="stack-tag">Statsmodels</span><span class="stack-tag">CMS SynPUF</span>
-          </div>
-          <a href="https://github.com/aksingh-ops/healthcare-claims-cohort-evaluation" target="_blank" class="project-link">View on GitHub <svg viewBox="0 0 20 20" fill="currentColor" width="12" height="12"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></a>
-        </div>
-      </div>
-
-      <div class="project-card" data-tags="api testing automation">
-        <div class="project-head" onclick="toggleCard(this.parentElement)">
-          <div class="project-head-left">
-            <div class="project-domain">API Testing and Automation</div>
-            <div class="project-title">Pharma FX API Test Suite</div>
-            <div class="project-metric-inline">38 automated tests &middot; FDA plus FX APIs &middot; CI/CD pipeline</div>
-          </div>
-          <button class="project-toggle" onclick="event.stopPropagation();toggleCard(this.closest('.project-card'))">+</button>
-        </div>
-        <div class="project-body">
-          <p class="project-desc">Automated API test suite for the FDA Drug API and Frankfurter FX API. 38 tests covering status codes, schema validation, response time, error handling, and data consistency. TypeScript typed client classes. Postman collection with JavaScript assertions. GitHub Actions CI/CD runs all tests on every push to main.</p>
-          <div class="project-stack">
-            <span class="stack-tag">Playwright</span><span class="stack-tag">TypeScript</span>
-            <span class="stack-tag">Postman</span><span class="stack-tag">Newman CLI</span>
-            <span class="stack-tag">GitHub Actions</span><span class="stack-tag">REST APIs</span>
-          </div>
-          <a href="https://github.com/aksingh-ops/pharma-fx-api-test-suite" target="_blank" class="project-link">View on GitHub <svg viewBox="0 0 20 20" fill="currentColor" width="12" height="12"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></a>
-        </div>
-      </div>
-
-      <div class="project-card" data-tags="sql ba healthcare">
-        <div class="project-head" onclick="toggleCard(this.parentElement)">
-          <div class="project-head-left">
-            <div class="project-domain">Healthcare / Pharmacy Analytics</div>
-            <div class="project-title">Medicare Part D Adherence Gap</div>
-            <div class="project-metric-inline">$562.4M revenue at risk &middot; 46/51 states</div>
-          </div>
-          <button class="project-toggle" onclick="event.stopPropagation();toggleCard(this.closest('.project-card'))">+</button>
-        </div>
-        <div class="project-body">
-          <p class="project-desc">$562.4M in CMS quality bonus revenue at risk identified across three triple weighted Star Rating adherence measures. Analyzed 40.6M beneficiary records. Ranked prescriber specialties and produced four outreach recommendations with break even thresholds. Full BRD, 4 SQL phases, and executive summary.</p>
-          <div class="project-stack">
-            <span class="stack-tag">DuckDB SQL</span><span class="stack-tag">Python</span>
-            <span class="stack-tag">CMS Part D Data</span><span class="stack-tag">Revenue Modeling</span>
-          </div>
-          <a href="https://github.com/aksingh-ops/medicare-partd-adherence-gap" target="_blank" class="project-link">View on GitHub <svg viewBox="0 0 20 20" fill="currentColor" width="12" height="12"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></a>
-        </div>
-      </div>
-
-      <div class="project-card" data-tags="sql ml ba">
-        <div class="project-head" onclick="toggleCard(this.parentElement)">
-          <div class="project-head-left">
-            <div class="project-domain">Food Delivery / Marketplace</div>
-            <div class="project-title">Food Delivery Promo A/B Test</div>
-            <div class="project-metric-inline">$9.05M annual risk flagged &middot; p=0.52</div>
-          </div>
-          <button class="project-toggle" onclick="event.stopPropagation();toggleCard(this.closest('.project-card'))">+</button>
-        </div>
-        <div class="project-body">
-          <p class="project-desc">50,000 user experiment evaluating a 20% promo discount. No significant reorder lift (p=0.52) but guardrail breached: $7.42 net revenue loss per user. Go/No Go recommendation with three alternative promo designs and $9.05M annual risk quantification. Full experiment design doc and power analysis.</p>
-          <div class="project-stack">
-            <span class="stack-tag">Python</span><span class="stack-tag">DuckDB SQL</span>
-            <span class="stack-tag">scipy</span><span class="stack-tag">Power Analysis</span>
-          </div>
-          <a href="https://github.com/aksingh-ops/food-delivery-promo-ab-test" target="_blank" class="project-link">View on GitHub <svg viewBox="0 0 20 20" fill="currentColor" width="12" height="12"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></a>
-        </div>
-      </div>
-
-      <div class="project-card" data-tags="ml sql">
-        <div class="project-head" onclick="toggleCard(this.parentElement)">
-          <div class="project-head-left">
-            <div class="project-domain">Aviation / Transportation</div>
-            <div class="project-title">AA Crew Absence Prediction</div>
-            <div class="project-metric-inline">AUC 0.87 &middot; $1.3M savings &middot; 820K records</div>
-          </div>
-          <button class="project-toggle" onclick="event.stopPropagation();toggleCard(this.closest('.project-card'))">+</button>
-        </div>
-        <div class="project-body">
-          <p class="project-desc">XGBoost model predicting crew sick calls on 820,876 real BTS flight records. AUC 0.87, recall 0.91. Original Schedule Stress Score feature ranked 4th of 35 by SHAP importance. $1.3M estimated annual reserve savings at DFW and CLT hubs.</p>
-          <div class="project-stack">
-            <span class="stack-tag">Python</span><span class="stack-tag">XGBoost</span>
-            <span class="stack-tag">SHAP</span><span class="stack-tag">SMOTE</span>
-            <span class="stack-tag">BTS Data</span>
-          </div>
-          <a href="https://github.com/aksingh-ops/AA-Crew-Absence-Prediction-Reserve-Optimization" target="_blank" class="project-link">View on GitHub <svg viewBox="0 0 20 20" fill="currentColor" width="12" height="12"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></a>
-        </div>
-      </div>
-
-      <div class="project-card" data-tags="excel ba">
-        <div class="project-head" onclick="toggleCard(this.parentElement)">
-          <div class="project-head-left">
-            <div class="project-domain">Retail / E commerce</div>
-            <div class="project-title">Best Buy Marketplace DQ Audit</div>
-            <div class="project-metric-inline">1,040 SKUs &middot; 7 validation types</div>
-          </div>
-          <button class="project-toggle" onclick="event.stopPropagation();toggleCard(this.closest('.project-card'))">+</button>
-        </div>
-        <div class="project-body">
-          <p class="project-desc">Six sheet Excel audit pipeline for 1,040 SKUs. Automated validation for 7 issue types with LAMBDA functions. Weighted seller quality scorecard. Grounded in Best Buy Marketplace Standard Terms (April 2025).</p>
-          <div class="project-stack">
-            <span class="stack-tag">Excel</span><span class="stack-tag">Power Query</span>
-            <span class="stack-tag">LAMBDA</span><span class="stack-tag">Data Quality</span>
-          </div>
-          <a href="https://github.com/aksingh-ops/best-buy-marketplace-dq-audit" target="_blank" class="project-link">View on GitHub <svg viewBox="0 0 20 20" fill="currentColor" width="12" height="12"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></a>
-        </div>
-      </div>
-
-      <div class="project-card" data-tags="excel ba">
-        <div class="project-head" onclick="toggleCard(this.parentElement)">
-          <div class="project-head-left">
-            <div class="project-domain">Retail / Supply Chain</div>
-            <div class="project-title">Tariff Inventory Stress Testing</div>
-            <div class="project-metric-inline">120 SKUs &middot; 4 tariff scenarios (0 to 200%)</div>
-          </div>
-          <button class="project-toggle" onclick="event.stopPropagation();toggleCard(this.closest('.project-card'))">+</button>
-        </div>
-        <div class="project-body">
-          <p class="project-desc">120 SKUs stress tested across four tariff scenarios (0 to 200 percent). Break even reprice and reorder urgency surfaced per SKU. Anchored to FRED electronics inventory to sales ratio for macroeconomic context.</p>
-          <div class="project-stack">
-            <span class="stack-tag">Excel</span><span class="stack-tag">Scenario Analysis</span>
-            <span class="stack-tag">FRED Data</span><span class="stack-tag">Supply Chain</span>
-          </div>
-          <a href="https://github.com/aksingh-ops/tariff-inventory-stress-testing" target="_blank" class="project-link">View on GitHub <svg viewBox="0 0 20 20" fill="currentColor" width="12" height="12"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></a>
-        </div>
-      </div>
-
-      <div class="project-card" data-tags="ml sql ba">
-        <div class="project-head" onclick="toggleCard(this.parentElement)">
-          <div class="project-head-left">
-            <div class="project-domain">HR and People Analytics</div>
-            <div class="project-title">Pay Equity Anomaly Detection</div>
-            <div class="project-metric-inline">R&#178; 0.9325 &middot; 2.52% gap &middot; p=0.0005</div>
-          </div>
-          <button class="project-toggle" onclick="event.stopPropagation();toggleCard(this.closest('.project-card'))">+</button>
-        </div>
-        <div class="project-body">
-          <p class="project-desc">OLS regression controlling for role, level, and tenure. Detected a controlled gender pay gap of 2.52% (p=0.0005). Identified 4 of 5 injected pay anomalies including a Finance VP cohort of only 15 employees (p=0.0095). Alteryx ETL pipeline for preprocessing.</p>
-          <div class="project-stack">
-            <span class="stack-tag">Python</span><span class="stack-tag">Alteryx ETL</span>
-            <span class="stack-tag">OLS</span><span class="stack-tag">Statsmodels</span>
-          </div>
-          <a href="https://github.com/aksingh-ops/pay-equity-anomaly-detection" target="_blank" class="project-link">View on GitHub <svg viewBox="0 0 20 20" fill="currentColor" width="12" height="12"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></a>
-        </div>
-      </div>
-
-      <div class="project-card" data-tags="ml sql">
-        <div class="project-head" onclick="toggleCard(this.parentElement)">
-          <div class="project-head-left">
-            <div class="project-domain">HR and People Analytics</div>
-            <div class="project-title">Employee Attrition Risk Scoring</div>
-            <div class="project-metric-inline">AUC 0.748 &middot; 41.7% high risk tier validation</div>
-          </div>
-          <button class="project-toggle" onclick="event.stopPropagation();toggleCard(this.closest('.project-card'))">+</button>
-        </div>
-        <div class="project-body">
-          <p class="project-desc">Random Forest with SMOTE on 1,470 IBM HR records. High risk tier validated at 41.7% actual attrition vs 8.1% low risk. SHAP TreeExplainer surfaces top drivers per individual employee for targeted retention intervention.</p>
-          <div class="project-stack">
-            <span class="stack-tag">Python</span><span class="stack-tag">Random Forest</span>
-            <span class="stack-tag">SHAP</span><span class="stack-tag">SMOTE</span>
-          </div>
-          <a href="https://github.com/aksingh-ops/employee-attrition-risk-scoring" target="_blank" class="project-link">View on GitHub <svg viewBox="0 0 20 20" fill="currentColor" width="12" height="12"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></a>
-        </div>
-      </div>
-
-      <div class="project-card" data-tags="ml sql finance">
-        <div class="project-head" onclick="toggleCard(this.parentElement)">
-          <div class="project-head-left">
-            <div class="project-domain">FinTech / Platform Operations</div>
-            <div class="project-title">Operational SLO Monitoring Dashboard</div>
-            <div class="project-metric-inline">100% detection &middot; 29% false alarms reduced</div>
-          </div>
-          <button class="project-toggle" onclick="event.stopPropagation();toggleCard(this.closest('.project-card'))">+</button>
-        </div>
-        <div class="project-body">
-          <p class="project-desc">100% detection of 8 injected failure events with 29% false alarm reduction using Z score and CUSUM anomaly detection on 140,544 metric readings. SARIMAX MAPE 0.12% on a 4 layer GBM financial platform.</p>
-          <div class="project-stack">
-            <span class="stack-tag">Python</span><span class="stack-tag">Z score</span>
-            <span class="stack-tag">CUSUM</span><span class="stack-tag">SARIMAX</span>
-          </div>
-          <a href="https://github.com/aksingh-ops/slo-monitoring-dashboard" target="_blank" class="project-link">View on GitHub <svg viewBox="0 0 20 20" fill="currentColor" width="12" height="12"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></a>
-        </div>
-      </div>
-
-      <div class="project-card" data-tags="sql ml finance">
-        <div class="project-head" onclick="toggleCard(this.parentElement)">
-          <div class="project-head-left">
-            <div class="project-domain">Financial Services / Credit</div>
-            <div class="project-title">Loan Portfolio Health Monitoring</div>
-            <div class="project-metric-inline">Credit surveillance &middot; Power BI executive dashboard</div>
-          </div>
-          <button class="project-toggle" onclick="event.stopPropagation();toggleCard(this.closest('.project-card'))">+</button>
-        </div>
-        <div class="project-body">
-          <p class="project-desc">Credit portfolio surveillance tracking delinquency trends, concentration risk, and portfolio migration. Executive Power BI dashboard with segment breakdowns built for operations leadership review.</p>
-          <div class="project-stack">
-            <span class="stack-tag">Python</span><span class="stack-tag">SQL</span>
-            <span class="stack-tag">Power BI</span><span class="stack-tag">Credit Analytics</span>
-          </div>
-          <a href="https://github.com/aksingh-ops/loan-portfolio-health-monitoring" target="_blank" class="project-link">View on GitHub <svg viewBox="0 0 20 20" fill="currentColor" width="12" height="12"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></a>
-        </div>
-      </div>
-
-      <div class="project-card" data-tags="ml">
-        <div class="project-head" onclick="toggleCard(this.parentElement)">
-          <div class="project-head-left">
-            <div class="project-domain">Machine Learning / Time Series</div>
-            <div class="project-title">IMDB and AirPassengers ML Analytics</div>
-            <div class="project-metric-inline">XGBoost RMSE 0.85 &middot; 5 models compared</div>
-          </div>
-          <button class="project-toggle" onclick="event.stopPropagation();toggleCard(this.closest('.project-card'))">+</button>
-        </div>
-        <div class="project-body">
-          <p class="project-desc">5 model regression (XGBoost RMSE 0.85), 5 model classification, 3 clustering techniques, and 4 time series forecasting models including Exponential Smoothing (RMSE 16.98) on the AirPassengers dataset.</p>
-          <div class="project-stack">
-            <span class="stack-tag">Python</span><span class="stack-tag">XGBoost</span>
-            <span class="stack-tag">scikit-learn</span><span class="stack-tag">Prophet</span>
-            <span class="stack-tag">statsmodels</span>
-          </div>
-          <a href="https://github.com/aksingh-ops/imdb-airpassengers-ml-analytics" target="_blank" class="project-link">View on GitHub <svg viewBox="0 0 20 20" fill="currentColor" width="12" height="12"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></a>
-        </div>
-      </div>
-
-      <div class="project-card" data-tags="ml sql">
-        <div class="project-head" onclick="toggleCard(this.parentElement)">
-          <div class="project-head-left">
-            <div class="project-domain">Graph Analytics / NLP / RecSys</div>
-            <div class="project-title">Network, Sentiment and Recommender Analytics</div>
-            <div class="project-metric-inline">289,000 edges &middot; SVD RMSE 1.04</div>
-          </div>
-          <button class="project-toggle" onclick="event.stopPropagation();toggleCard(this.closest('.project-card'))">+</button>
-        </div>
-        <div class="project-body">
-          <p class="project-desc">PageRank and HITS on a 289,000 edge social graph. Institutional holders bipartite network for 20 tickers. Dual sentiment ranking (TextBlob and VADER). SVD collaborative filtering RMSE 1.04 on a 75.5% sparse utility matrix.</p>
-          <div class="project-stack">
-            <span class="stack-tag">Python</span><span class="stack-tag">NetworkX</span>
-            <span class="stack-tag">TextBlob</span><span class="stack-tag">SVD</span>
-            <span class="stack-tag">yfinance</span>
-          </div>
-          <a href="https://github.com/aksingh-ops/network-sentiment-recommender-analytics" target="_blank" class="project-link">View on GitHub <svg viewBox="0 0 20 20" fill="currentColor" width="12" height="12"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></a>
-        </div>
-      </div>
-
-      <div class="project-card" data-tags="sql ml ba">
-        <div class="project-head" onclick="toggleCard(this.parentElement)">
-          <div class="project-head-left">
-            <div class="project-domain">Labor Economics / AI Policy Research</div>
-            <div class="project-title">AI Exposure and Youth Employment</div>
-            <div class="project-metric-inline">13% relative decline detected &middot; 6M CPS records &middot; real AI usage data</div>
-          </div>
-          <button class="project-toggle" onclick="event.stopPropagation();toggleCard(this.closest('.project-card'))">+</button>
-        </div>
-        <div class="project-body">
-          <p class="project-desc">Public data investigation into whether AI adoption is associated with a hiring gap for young workers, testing the Stanford Digital Economy Lab finding using only free public data. Parsed 6 million real CPS employment records via IPUMS, merged with Anthropic Economic Index AI usage data, and ran a formal weighted regression with occupation clustered standard errors. Detected a 13% relative decline for high AI exposure occupations, matching the published 13 to 19 percent range.</p>
-          <div class="project-stack">
-            <span class="stack-tag">Python</span><span class="stack-tag">CPS Microdata</span>
-            <span class="stack-tag">Regression</span><span class="stack-tag">IPUMS</span>
-            <span class="stack-tag">Anthropic Economic Index</span>
-          </div>
-          <a href="https://github.com/aksingh-ops/ai-exposure-youth-employment" target="_blank" class="project-link">View on GitHub <svg viewBox="0 0 20 20" fill="currentColor" width="12" height="12"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></a>
-        </div>
-      </div>
-
-      <div class="project-card" data-tags="ml sql ba">
-        <div class="project-head" onclick="toggleCard(this.parentElement)">
-          <div class="project-head-left">
-            <div class="project-domain">Government / Political Analytics</div>
-            <div class="project-title">Iowa Election Campaign Expenditure Forecasting</div>
-            <div class="project-metric-inline">ARIMA and SARIMAX &middot; Iowa State House and Senate &middot; time series</div>
-          </div>
-          <button class="project-toggle" onclick="event.stopPropagation();toggleCard(this.closest('.project-card'))">+</button>
-        </div>
-        <div class="project-body">
-          <p class="project-desc">Time series analysis and forecasting of Iowa State House and Senate committee expenditures using ARIMA and SARIMAX models. Covers data cleaning, exploratory analysis, and seasonal decomposition of political campaign spending patterns from publicly available Iowa Ethics and Campaign Disclosure Board records.</p>
-          <div class="project-stack">
-            <span class="stack-tag">Python</span><span class="stack-tag">ARIMA</span>
-            <span class="stack-tag">SARIMAX</span><span class="stack-tag">Time Series</span>
-            <span class="stack-tag">Iowa Ethics Board Data</span>
-          </div>
-          <a href="https://github.com/aksingh-ops/iowa-election---campaign-expenditures-time-series" target="_blank" class="project-link">View on GitHub <svg viewBox="0 0 20 20" fill="currentColor" width="12" height="12"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></a>
-        </div>
-      </div>
-
-      <div class="project-card" data-tags="sql ba">
-        <div class="project-head" onclick="toggleCard(this.parentElement)">
-          <div class="project-head-left">
-            <div class="project-domain">Workforce Analytics / Labor Economics</div>
-            <div class="project-title">US Layoff Tracker</div>
-            <div class="project-metric-inline">1.77M avg monthly 2025 &middot; 29 states &middot; 4-source pipeline</div>
-          </div>
-          <button class="project-toggle" onclick="event.stopPropagation();toggleCard(this.closest('.project-card'))">+</button>
-        </div>
-        <div class="project-body">
-          <p class="project-desc">Multi-source layoff tracking pipeline combining WARN Act filings, BLS JOLTS, DOL initial claims, and Challenger Gray. Covers 29 states with monthly tracking from 2023 to present. Peak layoff month: January 2023 at 2.35M. Chicago leads major cities at 16,600 layoffs. Built to surface real-time workforce displacement trends with reproducible public data.</p>
-          <div class="project-stack">
-            <span class="stack-tag">Python</span><span class="stack-tag">WARN Act Data</span>
-            <span class="stack-tag">BLS JOLTS</span><span class="stack-tag">DOL Claims</span>
-            <span class="stack-tag">Pandas</span><span class="stack-tag">Data Pipeline</span>
-          </div>
-          <a href="https://github.com/aksingh-ops/us-layoff-tracker" target="_blank" class="project-link">View on GitHub <svg viewBox="0 0 20 20" fill="currentColor" width="12" height="12"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></a>
-        </div>
-      </div>
-
-      <div class="project-card" data-tags="ml sql healthcare">
-        <div class="project-head" onclick="toggleCard(this.parentElement)">
-          <div class="project-head-left">
-            <div class="project-domain">Computational Biology / Biomedical Analytics</div>
-            <div class="project-title">Cardiac Gene Expression Analysis</div>
-            <div class="project-metric-inline">481 DEGs &middot; AUC 0.999 &middot; GSE36961 public dataset</div>
-          </div>
-          <button class="project-toggle" onclick="event.stopPropagation();toggleCard(this.closest('.project-card'))">+</button>
-        </div>
-        <div class="project-body">
-          <p class="project-desc">Exploratory transcriptomic analysis of hypertrophic cardiomyopathy using the GSE36961 public dataset from NCBI GEO. 106 HCM patient samples vs 39 non failing controls. Welch two sample test with false discovery rate correction identified 481 significant probes. Random Forest and Logistic Regression achieved AUC 0.999 in 5 fold cross validation. Directly motivated by TIAI published research on MYBPC3 associated HCM.</p>
-          <div class="project-stack">
-            <span class="stack-tag">Python</span><span class="stack-tag">GEOparse</span>
-            <span class="stack-tag">scipy</span><span class="stack-tag">scikit-learn</span>
-            <span class="stack-tag">statsmodels</span><span class="stack-tag">NCBI GEO</span>
-          </div>
-          <a href="https://github.com/aksingh-ops/cardiac-gene-expression-eda" target="_blank" class="project-link">View on GitHub <svg viewBox="0 0 20 20" fill="currentColor" width="12" height="12"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></a>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section class="section" id="contact">
-  <div class="container">
-    <div class="fade-in">
-      <p class="section-label">Contact</p>
-      <h2 class="section-title">Let's connect</h2>
-      <div class="divider"></div>
-    </div>
-    <div class="contact-grid fade-in">
-      <div>
-        <p class="section-sub" style="margin-bottom:1.8rem">Based in the United States, open to opportunities across any industry.</p>
-        <div class="contact-links">
-          <a href="mailto:singh0811akash@gmail.com" class="contact-link">
-            <span class="contact-icon">&#9993;</span>singh0811akash@gmail.com
-          </a>
-          <a href="https://www.linkedin.com/in/akash-bhupesh-singh/" target="_blank" class="contact-link">
-            <span class="contact-icon">&#128101;</span>linkedin.com/in/akash-bhupesh-singh
-          </a>
-          <a href="https://github.com/aksingh-ops" target="_blank" class="contact-link">
-            <span class="contact-icon">&#128190;</span>github.com/aksingh-ops
-          </a>
-
-        </div>
-      </div>
-      <div class="contact-card">
-        <p class="about-card-title" style="font-size:.72rem;text-transform:uppercase;letter-spacing:.15em;color:var(--gold);margin-bottom:1rem">Let's Talk</p>
-        <p>Good analytical work does not just answer the question asked. It surfaces the question that should have been asked. That is the standard I hold my work to.</p>
-        <p>If your team cares about that level of rigor, I would enjoy the conversation.</p>
-        <a href="mailto:singh0811akash@gmail.com" class="btn-primary" style="display:inline-block;margin-top:.5rem">Get in Touch</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<button onclick="window.scrollTo({top:0,behavior:'smooth'})"
-  style="position:fixed;bottom:1.5rem;right:1.5rem;width:40px;height:40px;border-radius:50%;
-  background:var(--gold);color:#0A1628;border:none;cursor:pointer;font-size:1rem;
-  box-shadow:0 4px 12px rgba(0,0,0,0.2);z-index:50;display:none;align-items:center;
-  justify-content:center;font-weight:700;transition:all .25s ease"
-  id="back-top" aria-label="Back to top">&#8593;</button>
-
-<footer>
-  <div class="container">
-    <p>Akash Singh &middot; United States &middot; 2026</p>
-    <p style="margin-top:.4rem">
-      <a href="https://github.com/aksingh-ops" target="_blank">GitHub</a> &nbsp;&middot;&nbsp;
-      <a href="https://www.linkedin.com/in/akash-bhupesh-singh/" target="_blank">LinkedIn</a> &nbsp;&middot;&nbsp;
+<div class="hero" id="top"><div class="wrap">
+  <div>
+    <h1>Akash Singh</h1>
+    <p class="role">Data Analyst | BI Analyst | SQL Developer</p>
+    <p>Four years of SQL, reporting and data migration work for state government, banks, healthcare clients and retail. I like projects where the numbers end up changing a decision.</p>
+    <p>I work at Benda Infotech in Chicago and I am looking for my next role. Hybrid is fine, and I can relocate.</p>
+    <div class="links">
       <a href="mailto:singh0811akash@gmail.com">Email</a>
-    </p>
+      <a href="https://www.linkedin.com/in/akash-bhupesh-singh/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/aksingh-ops" target="_blank" rel="noopener">GitHub</a>
+      <a href="#projects">Projects</a>
+    </div>
   </div>
-</footer>
+  <img src="https://avatars.githubusercontent.com/aksingh-ops" alt="Akash Singh">
+</div></div>
+
+<section id="about"><div class="wrap row">
+  <h2>The short version</h2>
+  <dl>
+    <dt>Roles</dt><dd>Data Analyst, BI Analyst, SQL Developer, Business Analyst</dd>
+    <dt>Tools</dt><dd>SQL (BigQuery, SQL Server), Power BI, Tableau, Python, SSIS, SSRS, Excel</dd>
+    <dt>Sectors</dt><dd>State government, banking, healthcare, retail, aviation</dd>
+    <dt>Best result</dt><dd>Moved 16 state agency departments to BigQuery and cut data errors by 35%</dd>
+    <dt>Education</dt><dd>M.S. Business Analytics, Iowa State University (2025)</dd>
+    <dt>Location</dt><dd>United States. Hybrid or relocation.</dd>
+  </dl>
+</div></section>
+
+<section id="experience"><div class="wrap row">
+  <h2>Experience</h2>
+  <div>
+    <div class="job">
+      <h3>Data Analyst, Benda Infotech</h3>
+      <div class="m">Chicago, IL. Feb 2026 to now</div>
+      <ul>
+        <li>Build SQL Server and Tableau reports for banking clients. Data access improved 15% and processing time dropped 20%.</li>
+        <li>Handle testing, data modeling and deployments for client reporting work.</li>
+      </ul>
+    </div>
+    <div class="job">
+      <h3>Data Analyst, Iowa Department of Management</h3>
+      <div class="m">Des Moines, IA. May 2024 to Dec 2025</div>
+      <ul>
+        <li>Moved 16 state agency departments from a legacy database to GCP BigQuery. Data errors fell 35%.</li>
+        <li>Built SSIS and SSRS pipelines that cut reporting turnaround by 25% and removed four manual tasks.</li>
+        <li>Wrote query templates and documentation that cut analyst onboarding time by 25%.</li>
+      </ul>
+    </div>
+    <div class="job">
+      <h3>Business Intelligence Analyst, Bhushan Building Material Supplier</h3>
+      <div class="m">Mumbai, India. 2021 to 2023</div>
+      <ul>
+        <li>Ran four executive dashboards over 50,000+ monthly sales transactions and cut monthly reporting time by 20%.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="projects"><div class="wrap row">
+  <h2>Projects</h2>
+  <div>
+    <p style="margin-bottom:1.4rem;max-width:560px">Six to start with, picked for the industries I am applying to. Every one links to the code on GitHub.</p>
+    <ul class="pl">
+      <li><a class="t" href="https://github.com/aksingh-ops/AA-Crew-Absence-Prediction-Reserve-Optimization" target="_blank" rel="noopener">AA Crew Absence Prediction</a><span class="r">AUC 0.87 / $1.3M yearly savings / 820K records</span><p>Predicts crew sick calls from real flight data so an airline can size its reserve crews.</p></li>
+      <li><a class="t" href="https://github.com/aksingh-ops/medicare-partd-adherence-gap" target="_blank" rel="noopener">Medicare Part D Adherence Gap</a><span class="r">$562.4M revenue at risk / 46 of 51 states</span><p>Finds where patients stop taking their medication and which prescribers to contact first.</p></li>
+      <li><a class="t" href="https://github.com/aksingh-ops/best-buy-marketplace-dq-audit" target="_blank" rel="noopener">Best Buy Marketplace Data Quality Audit</a><span class="r">1,040 products / 7 checks</span><p>An Excel audit that flags bad product listings and scores each seller.</p></li>
+      <li><a class="t" href="https://github.com/aksingh-ops/gbm-settlement-intelligence" target="_blank" rel="noopener">GBM Settlement Intelligence</a><span class="r">AUC 0.750 / 10,456 records</span><p>Forecasts failed trade settlements and flags trades likely to break close out rules.</p></li>
+      <li><a class="t" href="https://github.com/aksingh-ops/healthcare-claims-cohort-evaluation" target="_blank" rel="noopener">Healthcare Claims Cohort Evaluation</a><span class="r">OR 0.446 / $14.4M projected savings</span><p>Shows that a care management program lowered 30 day readmissions, using SQL and logistic regression.</p></li>
+      <li><a class="t" href="https://github.com/aksingh-ops/food-delivery-promo-ab-test" target="_blank" rel="noopener">Food Delivery Promo A/B Test</a><span class="r">$9.05M yearly risk flagged / 50,000 users</span><p>A 20% promo did not lift reorders and lost $7.42 per user. My call was No Go.</p></li>
+    </ul>
+    <details>
+      <summary>12 more projects</summary>
+      <ul class="pl">
+        <li><a class="t" href="https://github.com/aksingh-ops/us-layoff-tracker" target="_blank" rel="noopener">US Layoff Tracker</a><span class="r">1.77M average monthly layoffs in 2025 / 29 states</span><p>Combines WARN notices, BLS JOLTS and Labor Department claims to track layoffs since 2023.</p></li>
+        <li><a class="t" href="https://github.com/aksingh-ops/pay-equity-anomaly-detection" target="_blank" rel="noopener">Pay Equity Anomaly Detection</a><span class="r">R² 0.9325 / 2.52% pay gap</span><p>Regression that finds pay gaps and unusual pay groups, with Alteryx for preparation.</p></li>
+        <li><a class="t" href="https://github.com/aksingh-ops/employee-attrition-risk-scoring" target="_blank" rel="noopener">Employee Attrition Risk Scoring</a><span class="r">AUC 0.748 / 1,470 employees</span><p>Scores who is likely to leave and shows the main reasons for each person.</p></li>
+        <li><a class="t" href="https://github.com/aksingh-ops/tariff-inventory-stress-testing" target="_blank" rel="noopener">Tariff Inventory Stress Testing</a><span class="r">120 products / 4 tariff scenarios</span><p>Tests inventory and prices under tariffs from 0 to 200 percent.</p></li>
+        <li><a class="t" href="https://github.com/aksingh-ops/loan-portfolio-health-monitoring" target="_blank" rel="noopener">Loan Portfolio Health Monitoring</a><span class="r">Power BI dashboard</span><p>Tracks late payments, concentration risk and how loans move between risk groups.</p></li>
+        <li><a class="t" href="https://github.com/aksingh-ops/slo-monitoring-dashboard" target="_blank" rel="noopener">Operational SLO Monitoring Dashboard</a><span class="r">8 of 8 failures caught / 29% fewer false alarms</span><p>Anomaly detection on 140,544 platform readings.</p></li>
+        <li><a class="t" href="https://github.com/aksingh-ops/ai-exposure-youth-employment" target="_blank" rel="noopener">AI Exposure and Youth Employment</a><span class="r">13% relative decline found / 6M records</span><p>Checks a Stanford finding using public census survey data and AI usage data.</p></li>
+        <li><a class="t" href="https://github.com/aksingh-ops/iowa-election---campaign-expenditures-time-series" target="_blank" rel="noopener">Iowa Campaign Spending Forecast</a><span class="r">ARIMA and SARIMAX</span><p>Forecasts legislative committee spending from public disclosure records.</p></li>
+        <li><a class="t" href="https://github.com/aksingh-ops/cardiac-gene-expression-eda" target="_blank" rel="noopener">Cardiac Gene Expression Analysis</a><span class="r">481 genes / AUC 0.999</span><p>Finds gene signals that separate heart disease samples from healthy ones.</p></li>
+        <li><a class="t" href="https://github.com/aksingh-ops/pharma-fx-api-test-suite" target="_blank" rel="noopener">Pharma FX API Test Suite</a><span class="r">38 automated tests</span><p>Playwright and Postman tests that run on every push through GitHub Actions.</p></li>
+        <li><a class="t" href="https://github.com/aksingh-ops/imdb-airpassengers-ml-analytics" target="_blank" rel="noopener">IMDB and AirPassengers ML</a><span class="r">XGBoost RMSE 0.85</span><p>Compares regression, classification, clustering and forecasting models.</p></li>
+        <li><a class="t" href="https://github.com/aksingh-ops/network-sentiment-recommender-analytics" target="_blank" rel="noopener">Network, Sentiment and Recommender Analytics</a><span class="r">289,000 edges / SVD RMSE 1.04</span><p>PageRank, sentiment ranking and a movie recommender on public data.</p></li>
+      </ul>
+    </details>
+  </div>
+</div></section>
+
+<section id="skills"><div class="wrap row">
+  <h2>Skills</h2>
+  <div class="plain">
+    <p><b>Databases.</b> BigQuery, SQL Server, Snowflake, DuckDB</p>
+    <p><b>Reporting.</b> Power BI, Tableau, SSRS, Looker, Excel</p>
+    <p><b>Data pipelines.</b> SSIS, Alteryx, SAP BW, Azure</p>
+    <p><b>Python and statistics.</b> pandas, scikit-learn, XGBoost, statsmodels, A/B testing</p>
+    <details>
+      <summary>Education and certifications</summary>
+      <p style="margin-top:.8rem"><b>M.S. Business Analytics</b>, Iowa State University, May 2025</p>
+      <p><b>B.E. Electronics and Telecommunication</b>, University of Mumbai</p>
+      <p style="margin-top:.8rem">Salesforce Sales Operations Professional Certificate (Nov 2026)<br>Alteryx Designer Core (Apr 2026)<br>Bloomberg Market Concepts (Feb 2026)<br>Microsoft Power BI Data Analyst<br>SAP Business Analyst Professional Certificate<br>Claude AI with Google Cloud Vertex AI<br>Google Gemini in Person Training<br>Preparing Data for Analysis with Microsoft Excel</p>
+    </details>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap row">
+  <h2>Contact</h2>
+  <div class="plain">
+    <p class="big"><a href="mailto:singh0811akash@gmail.com">singh0811akash@gmail.com</a></p>
+    <p style="margin-top:.6rem"><a href="https://www.linkedin.com/in/akash-bhupesh-singh/" target="_blank" rel="noopener">LinkedIn</a> &nbsp; <a href="https://github.com/aksingh-ops" target="_blank" rel="noopener">GitHub</a></p>
+  </div>
+</div></section>
+
+<footer><div class="wrap">Akash Singh, 2026. The background video is stock footage from Pexels.</div></footer>
 
 <script>
-function toggleTheme(){
-  const b=document.body,btn=document.querySelector('.theme-btn');
-  if(b.getAttribute('data-theme')==='light'){b.removeAttribute('data-theme');btn.textContent='Light'}
-  else{b.setAttribute('data-theme','light');btn.textContent='Dark'}
-}
-function toggleExp(btn){
-  const body=btn.nextElementSibling;
-  const toggle=btn.querySelector('.exp-toggle');
-  const open=body.classList.toggle('open');
-  toggle.textContent=open?'-':'+';
-}
-function toggleCard(card){
-  const body=card.querySelector('.project-body');
-  const toggle=card.querySelector('.project-toggle');
-  const open=body.classList.toggle('open');
-  card.classList.toggle('expanded',open);
-  toggle.textContent=open?'-':'+';
-}
-document.querySelectorAll('.filter-btn').forEach(btn=>{
-  btn.addEventListener('click',()=>{
-    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
-    btn.classList.add('active');
-    const f=btn.dataset.filter;
-    document.querySelectorAll('.project-card').forEach(c=>{
-      c.style.display=(f==='all'||c.dataset.tags.includes(f))?'':'none';
-    });
-  });
-});
-const obs=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
-},{threshold:.08});
-document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
-
-// Active nav link on scroll
-const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
-const sectionObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      const id = entry.target.getAttribute('id');
-      navLinks.forEach(link => {
-        link.style.color = link.getAttribute('href') === '#' + id
-          ? 'var(--gold)' : '';
-      });
-    }
-  });
-}, { rootMargin: '-40% 0px -55% 0px' });
-document.querySelectorAll('section[id]').forEach(s => sectionObserver.observe(s));
-const backTop = document.getElementById('back-top');
-window.addEventListener('scroll', () => {
-  backTop.style.display = window.scrollY > 400 ? 'flex' : 'none';
-});
+(function(){const v=document.getElementById('bgv'),cn=navigator.connection;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||innerWidth<700||(cn&&cn.saveData)){v.removeAttribute('autoplay');v.pause();v.preload='none'}})();
+const tb=document.getElementById('tb');
+tb.onclick=()=>{const d=document.documentElement,dk=d.dataset.theme==='dark';d.dataset.theme=dk?'light':'dark';tb.textContent=dk?'Dark mode':'Light mode'};
 </script>
 </body>
 </html>
