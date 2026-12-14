@@ -35,10 +35,9 @@ h1{font-size:clamp(2.2rem,5vw,3.3rem);line-height:1.08;font-weight:700;letter-sp
 /* home: the video lives here only. In light mode this block keeps its dark look so the footage reads as original. */
 .home{position:relative;overflow:hidden;min-height:100vh;max-width:none;display:flex;align-items:center;border-top:0}
 html[data-theme="light"] .home{--bg:#0a0b0c;--card:#141618;--line:#2a2e32;--ink:#e8eaec;--dim:#b3b9be;--mute:#9aa1a6;background:#0a0b0c;color:var(--ink)}
-#bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6;z-index:0}
-html[data-theme="light"] #bgv{opacity:.9}
-.shade{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(10,11,12,.8),rgba(10,11,12,.3))}
-.home .in{position:relative;z-index:2;max-width:620px}
+#bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;z-index:0}
+.shade{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(0,0,0,0) 70%)}
+.home .in{position:relative;z-index:2;max-width:620px;text-shadow:0 1px 8px rgba(0,0,0,.65)}
 .role{margin:.5rem 0 1.4rem;font-size:1.15rem;color:var(--mute)}
 .home p{margin-bottom:.8rem}
 .links{margin-top:1.3rem;display:flex;gap:1.4rem;flex-wrap:wrap;font-weight:500}
