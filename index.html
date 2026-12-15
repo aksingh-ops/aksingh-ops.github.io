@@ -30,14 +30,14 @@ a:hover{text-decoration-color:var(--ink)}
 main{margin-left:230px}
 .sec{padding:5rem 3rem;min-height:70vh;border-top:1px solid var(--line);max-width:920px}
 h2{font-size:1.6rem;font-weight:700;letter-spacing:-.01em;margin-bottom:1.4rem}
-h1{font-size:clamp(2.2rem,5vw,3.3rem);line-height:1.08;font-weight:700;letter-spacing:-.02em}
+h1{font-size:clamp(2rem,4vw,2.7rem);line-height:1.08;font-weight:700;letter-spacing:-.02em}
 
 /* home: the video lives here only. In light mode this block keeps its dark look so the footage reads as original. */
-.home{position:relative;overflow:hidden;min-height:100vh;max-width:none;display:flex;align-items:center;border-top:0}
+.home{position:relative;overflow:hidden;min-height:100vh;max-width:none;display:flex;align-items:center;justify-content:flex-end;border-top:0}
 html[data-theme="light"] .home{--bg:#0a0b0c;--card:#141618;--line:#2a2e32;--ink:#e8eaec;--dim:#b3b9be;--mute:#9aa1a6;background:#0a0b0c;color:var(--ink)}
 #bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;z-index:0}
-.shade{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(0,0,0,0) 70%)}
-.home .in{position:relative;z-index:2;max-width:620px;text-shadow:0 1px 8px rgba(0,0,0,.65)}
+.shade{position:absolute;inset:0;z-index:1;background:none}
+.home .in{position:relative;z-index:2;max-width:480px;padding:2.2rem 2.2rem 2rem;margin-right:1rem;background:rgba(8,9,10,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);border-radius:6px}
 .role{margin:.5rem 0 1.4rem;font-size:1.15rem;color:var(--mute)}
 .home p{margin-bottom:.8rem}
 .links{margin-top:1.3rem;display:flex;gap:1.4rem;flex-wrap:wrap;font-weight:500}
@@ -84,7 +84,7 @@ footer{padding:1.5rem 3rem 3rem;color:var(--mute);font-size:.85rem;border-top:1p
   .side nav a{margin:0;padding:.2rem 0;border-left:0;border-bottom:3px solid transparent;font-size:.9rem}
   .side nav a.on{font-size:.98rem;padding-left:0;border-bottom-color:var(--ink)}
   .tb{margin-left:auto}
-  main{margin-left:0}.sec{padding:3rem 1.2rem;scroll-margin-top:90px}.home{min-height:80vh}footer{padding:1rem 1.2rem 2rem}
+  main{margin-left:0}.sec{padding:3rem 1.2rem;scroll-margin-top:90px}.home{min-height:80vh;justify-content:flex-start}.home .in{margin:0;max-width:none;padding:1.4rem}footer{padding:1rem 1.2rem 2rem}
 }
 </style>
 </head>
